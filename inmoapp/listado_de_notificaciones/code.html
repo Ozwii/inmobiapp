@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Notificaciones - Inmobiliaria</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "card-light": "#ffffff",
+                        "card-dark": "#1a2633",
+                        "text-main": "#0d141b",
+                        "text-secondary": "#4c739a",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-gray-100 dark:bg-gray-900 font-display text-text-main antialiased flex justify-center items-start min-h-screen pt-4 pb-4 sm:pt-10">
+<!-- Mobile Container -->
+<div class="relative w-full max-w-md bg-background-light dark:bg-background-dark min-h-[800px] h-full sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col">
+<!-- Header -->
+<header class="bg-background-light dark:bg-background-dark sticky top-0 z-20 px-4 pt-6 pb-2">
+<div class="flex items-center justify-between mb-2">
+<h1 class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Notificaciones</h1>
+<button class="text-primary text-sm font-bold hover:opacity-80 transition-opacity">
+                    Marcar todo leído
+                </button>
+</div>
+</header>
+<!-- Tabs -->
+<div class="sticky top-[70px] z-10 bg-background-light dark:bg-background-dark px-4 pb-2 border-b border-slate-200 dark:border-slate-800">
+<div class="flex p-1 bg-slate-200 dark:bg-slate-800 rounded-xl">
+<button class="flex-1 py-1.5 px-3 rounded-lg bg-white dark:bg-slate-700 shadow-sm text-center transition-all">
+<span class="text-sm font-bold text-slate-900 dark:text-white">Todas</span>
+</button>
+<button class="flex-1 py-1.5 px-3 rounded-lg text-center transition-all hover:bg-white/50 dark:hover:bg-slate-600/50">
+<span class="text-sm font-semibold text-slate-500 dark:text-slate-400">No leídas</span>
+</button>
+</div>
+</div>
+<!-- Content List -->
+<div class="flex-1 overflow-y-auto hide-scrollbar pb-20">
+<!-- Section: Hoy -->
+<div class="px-4 py-3">
+<h3 class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-3">Hoy</h3>
+<!-- Notification Item: Unread (New Lead) -->
+<div class="group relative flex gap-4 bg-blue-50/50 dark:bg-primary/10 p-4 rounded-2xl mb-3 border border-blue-100 dark:border-primary/20 hover:bg-blue-100/50 dark:hover:bg-primary/20 transition-colors cursor-pointer">
+<!-- Unread Indicator -->
+<div class="absolute right-4 top-4 size-2.5 bg-primary rounded-full"></div>
+<div class="flex items-start">
+<div class="flex items-center justify-center rounded-xl bg-primary/20 text-primary shrink-0 size-12 shadow-sm">
+<span class="material-symbols-outlined text-[24px]">person_add</span>
+</div>
+</div>
+<div class="flex flex-1 flex-col justify-center pr-4">
+<div class="flex justify-between items-start w-full">
+<p class="text-slate-900 dark:text-white text-base font-bold leading-tight mb-1">Nuevo Lead</p>
+</div>
+<p class="text-slate-600 dark:text-slate-300 text-sm font-medium leading-snug">María Gómez interesada en alquiler</p>
+<p class="text-slate-400 dark:text-slate-500 text-xs mt-1.5 font-medium">Hace 15 min • <span class="text-primary font-semibold">Contactar</span></p>
+</div>
+</div>
+<!-- Notification Item: Unread (Offer) -->
+<div class="group relative flex gap-4 bg-blue-50/50 dark:bg-primary/10 p-4 rounded-2xl mb-3 border border-blue-100 dark:border-primary/20 hover:bg-blue-100/50 dark:hover:bg-primary/20 transition-colors cursor-pointer">
+<div class="absolute right-4 top-4 size-2.5 bg-primary rounded-full"></div>
+<div class="flex items-start">
+<div class="flex items-center justify-center rounded-xl bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 shrink-0 size-12 shadow-sm">
+<span class="material-symbols-outlined text-[24px]">payments</span>
+</div>
+</div>
+<div class="flex flex-1 flex-col justify-center pr-4">
+<p class="text-slate-900 dark:text-white text-base font-bold leading-tight mb-1">Oferta recibida</p>
+<p class="text-slate-600 dark:text-slate-300 text-sm font-medium leading-snug">Oferta de $150,000 en Casa Zona Sur</p>
+<p class="text-slate-400 dark:text-slate-500 text-xs mt-1.5 font-medium">Hace 2 horas</p>
+</div>
+</div>
+<!-- Notification Item: Read (Viewing) -->
+<div class="group relative flex gap-4 bg-card-light dark:bg-card-dark p-4 rounded-2xl mb-3 border border-slate-100 dark:border-slate-800 hover:border-slate-200 dark:hover:border-slate-700 transition-colors cursor-pointer shadow-sm">
+<div class="flex items-start">
+<div class="flex items-center justify-center rounded-xl bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 shrink-0 size-12">
+<span class="material-symbols-outlined text-[24px]">calendar_clock</span>
+</div>
+</div>
+<div class="flex flex-1 flex-col justify-center">
+<div class="flex justify-between items-center mb-1">
+<p class="text-slate-900 dark:text-white text-base font-bold leading-tight">Visita programada</p>
+<span class="text-xs text-slate-400 dark:text-slate-500">10:30 AM</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-snug line-clamp-2">Cliente Juan Pérez para Propiedad #342. Confirmada.</p>
+</div>
+</div>
+</div>
+<!-- Section: Ayer -->
+<div class="px-4 py-3">
+<h3 class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-3">Ayer</h3>
+<!-- Notification Item: Read (Price Drop) -->
+<div class="group relative flex gap-4 bg-card-light dark:bg-card-dark p-4 rounded-2xl mb-3 border border-slate-100 dark:border-slate-800 hover:border-slate-200 dark:hover:border-slate-700 transition-colors cursor-pointer shadow-sm">
+<div class="flex items-start">
+<div class="flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 shrink-0 size-12">
+<span class="material-symbols-outlined text-[24px]">trending_down</span>
+</div>
+</div>
+<div class="flex flex-1 flex-col justify-center">
+<div class="flex justify-between items-center mb-1">
+<p class="text-slate-900 dark:text-white text-base font-bold leading-tight">Cambio de precio</p>
+<span class="text-xs text-slate-400 dark:text-slate-500">16:45 PM</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-snug">Propiedad en Sopocachi redujo su precio un 5%.</p>
+</div>
+</div>
+<!-- Notification Item: Read (Document) -->
+<div class="group relative flex gap-4 bg-card-light dark:bg-card-dark p-4 rounded-2xl mb-3 border border-slate-100 dark:border-slate-800 hover:border-slate-200 dark:hover:border-slate-700 transition-colors cursor-pointer shadow-sm">
+<div class="flex items-start">
+<div class="flex items-center justify-center rounded-xl bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 shrink-0 size-12">
+<span class="material-symbols-outlined text-[24px]">description</span>
+</div>
+</div>
+<div class="flex flex-1 flex-col justify-center">
+<div class="flex justify-between items-center mb-1">
+<p class="text-slate-900 dark:text-white text-base font-bold leading-tight">Contrato listo</p>
+<span class="text-xs text-slate-400 dark:text-slate-500">09:15 AM</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-snug">El contrato de alquiler #899 está listo para firma.</p>
+</div>
+</div>
+</div>
+<!-- Section: Esta Semana -->
+<div class="px-4 py-3">
+<h3 class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-3">Esta Semana</h3>
+<!-- Notification Item: Read (System) -->
+<div class="group relative flex gap-4 bg-card-light dark:bg-card-dark p-4 rounded-2xl mb-3 border border-slate-100 dark:border-slate-800 hover:border-slate-200 dark:hover:border-slate-700 transition-colors cursor-pointer shadow-sm opacity-70">
+<div class="flex items-start">
+<div class="flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 shrink-0 size-12">
+<span class="material-symbols-outlined text-[24px]">settings_system_daydream</span>
+</div>
+</div>
+<div class="flex flex-1 flex-col justify-center">
+<div class="flex justify-between items-center mb-1">
+<p class="text-slate-900 dark:text-white text-base font-bold leading-tight">Mantenimiento</p>
+<span class="text-xs text-slate-400 dark:text-slate-500">Lun</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-snug">El sistema estará en mantenimiento el domingo.</p>
+</div>
+</div>
+</div>
+<!-- End of list padding -->
+<div class="h-20 flex items-center justify-center">
+<p class="text-slate-400 text-sm">No hay más notificaciones</p>
+</div>
+</div>
+<!-- Floating Action Button or Bottom Indicator (Optional for interactions) -->
+<div class="absolute bottom-6 right-6 z-30">
+<button class="flex items-center justify-center size-14 bg-primary text-white rounded-full shadow-xl hover:bg-blue-600 transition-colors focus:outline-none focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-900">
+<span class="material-symbols-outlined text-[28px]">checklist</span>
+</button>
+</div>
+</div>
+</body></html>

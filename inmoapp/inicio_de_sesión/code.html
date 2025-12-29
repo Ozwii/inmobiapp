@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inicio de Sesión - Gestión Inmobiliaria</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#137fec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+              "surface-light": "#ffffff",
+              "surface-dark": "#1c2632",
+            },
+            fontFamily: {
+              "display": ["Manrope", "sans-serif"],
+              "body": ["Noto Sans", "sans-serif"],
+            },
+            borderRadius: {
+              "DEFAULT": "0.25rem", 
+              "lg": "0.5rem", 
+              "xl": "0.75rem", 
+              "full": "9999px"
+            },
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased transition-colors duration-200">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- TopAppBar -->
+<div class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-10">
+<button class="text-slate-900 dark:text-white flex size-12 shrink-0 items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 24px;">arrow_back</span>
+</button>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">
+                Inicio de Sesión
+            </h2>
+</div>
+<!-- Scrollable Content -->
+<div class="flex flex-col flex-1 px-4 py-2 max-w-md mx-auto w-full">
+<!-- Header Image / Branding -->
+<div class="@container w-full mb-6">
+<div class="w-full flex flex-col items-center justify-center pt-4">
+<!-- Logo Placeholder -->
+<div class="size-20 bg-primary/10 rounded-2xl flex items-center justify-center mb-4 text-primary">
+<span class="material-symbols-outlined" style="font-size: 40px; font-variation-settings: 'FILL' 1;">apartment</span>
+</div>
+</div>
+<!-- Optional: Use header image as a subtle banner if needed, but logo is cleaner for login -->
+<!-- <div class="w-full bg-center bg-no-repeat bg-cover flex flex-col justify-end overflow-hidden rounded-xl h-32" data-alt="Modern building facade with blue sky" style='background-image: url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80");'></div> -->
+</div>
+<!-- Headlines -->
+<div class="flex flex-col items-center mb-8">
+<h1 class="text-slate-900 dark:text-white tracking-tight text-[28px] font-extrabold leading-tight text-center mb-2">
+                    Gestión Inmobiliaria Integral
+                </h1>
+<p class="text-slate-500 dark:text-slate-400 text-base font-normal leading-normal text-center">
+                    Bienvenido de nuevo, asesor.
+                </p>
+</div>
+<!-- Login Form -->
+<form class="flex flex-col gap-5 w-full">
+<!-- Email Field -->
+<label class="flex flex-col w-full">
+<p class="text-slate-900 dark:text-slate-200 text-sm font-medium leading-normal pb-2">Correo Electrónico</p>
+<div class="relative flex w-full items-center rounded-xl bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-700 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all overflow-hidden group">
+<div class="flex items-center justify-center pl-4 text-slate-400 group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<input class="flex w-full min-w-0 flex-1 resize-none bg-transparent border-none focus:ring-0 text-slate-900 dark:text-white h-14 placeholder:text-slate-400 dark:placeholder:text-slate-500 px-3 text-base font-normal leading-normal" placeholder="ejemplo@inmobiliaria.bo" type="email" value=""/>
+</div>
+</label>
+<!-- Password Field -->
+<label class="flex flex-col w-full">
+<div class="flex justify-between items-baseline pb-2">
+<p class="text-slate-900 dark:text-slate-200 text-sm font-medium leading-normal">Contraseña</p>
+</div>
+<div class="relative flex w-full items-center rounded-xl bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-700 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all overflow-hidden group">
+<div class="flex items-center justify-center pl-4 text-slate-400 group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined">lock</span>
+</div>
+<input class="flex w-full min-w-0 flex-1 resize-none bg-transparent border-none focus:ring-0 text-slate-900 dark:text-white h-14 placeholder:text-slate-400 dark:placeholder:text-slate-500 px-3 text-base font-normal leading-normal" placeholder="•••••••••" type="password" value=""/>
+<button class="flex items-center justify-center pr-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 focus:outline-none" type="button">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+</label>
+<!-- Forgot Password Link -->
+<div class="flex justify-end -mt-2">
+<a class="text-sm font-medium text-primary hover:text-blue-600 transition-colors" href="#">
+                        ¿Olvidaste tu contraseña?
+                    </a>
+</div>
+<!-- Spacer -->
+<div class="h-2"></div>
+<!-- Login Button -->
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-5 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-blue-600 active:scale-[0.98] transition-all w-full shadow-lg shadow-primary/20">
+<span class="truncate">Iniciar sesión</span>
+</button>
+</form>
+<!-- Spacer -->
+<div class="h-8"></div>
+<!-- Footer / Register -->
+<div class="flex flex-col items-center justify-center gap-4 mt-auto pb-6">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal text-center">
+                    ¿No tienes una cuenta? 
+                    <a class="text-primary font-bold hover:underline decoration-2 decoration-primary/30 underline-offset-4 ml-1" href="#">REGÍSTRATE</a>
+</p>
+</div>
+</div>
+</div>
+</body></html>

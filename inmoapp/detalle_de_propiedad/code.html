@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Detalle de Propiedad</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1c2630",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display min-h-screen flex justify-center">
+<div class="w-full max-w-md bg-background-light dark:bg-background-dark min-h-screen relative shadow-2xl flex flex-col">
+<!-- Top Navigation (Sticky) -->
+<div class="sticky top-0 z-50 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 p-4 pb-2 flex items-center justify-between">
+<button class="flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-white" style="font-size: 24px;">arrow_back</span>
+</button>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight text-center flex-1 truncate px-2">Detalle de Propiedad</h2>
+<button class="flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-white" style="font-size: 24px;">share</span>
+</button>
+</div>
+<!-- Main Scrollable Content -->
+<main class="flex-1 overflow-y-auto no-scrollbar pb-24">
+<!-- Image Carousel / Hero -->
+<div class="relative w-full h-72 bg-slate-200 dark:bg-slate-800 group">
+<div class="w-full h-full bg-cover bg-center" data-alt="Modern house facade with large windows and garden in Equipetrol" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB6hkxvUAY8HUKbMrXwHqmGLmFa8-UrnHJ49OB3Y9Z5Wt_QBFHdqpNXP-5hHRZbc4GUBO_17OFqzmMDACm3VU2GJKIGACztFJdRWoV6gmyDMvXniU7p3K4wRS-1G6hF_yXe_xZmjGY5Ebgse-fsjBnpDVNUU43xbCFxHkJQXEKaaAvAo3q-ID_NRN_OMjDzK0iP6xgKoinSqDN3kysC9WqQegKVem5zXKfLCUxDAzXDlFBivE5qICNKQjbpRCL_XABDPake71JiWME");'>
+</div>
+<!-- Image Counter Badge -->
+<div class="absolute bottom-4 right-4 bg-black/60 backdrop-blur-sm px-3 py-1 rounded-full">
+<p class="text-white text-xs font-bold tracking-wide">1/15</p>
+</div>
+<!-- Navigation Chevrons (Visual cue) -->
+<div class="absolute inset-y-0 left-0 flex items-center px-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="bg-white/20 p-1 rounded-full backdrop-blur-sm"><span class="material-symbols-outlined text-white">chevron_left</span></div>
+</div>
+<div class="absolute inset-y-0 right-0 flex items-center px-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="bg-white/20 p-1 rounded-full backdrop-blur-sm"><span class="material-symbols-outlined text-white">chevron_right</span></div>
+</div>
+</div>
+<!-- Thumbnail Strip -->
+<div class="flex gap-2 overflow-x-auto px-4 py-3 no-scrollbar snap-x">
+<div class="shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 border-primary snap-start">
+<img class="w-full h-full object-cover" data-alt="Front view of modern house" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_EabBrGZWr0kO4fk0X9kzxMTOjRFDw7fDxDBsUG4NA1X85mbStXd8_RO_6Q4Rr1dwpiPDwk3hDQxogQcDMNCE2R38czX8eiazS_FSTntseVURA5uYTEFKysPAYl6xryULsmxdWyBANLWx5P43gDdERIT1zS8ps8q3XGEpAGvZTB2Fhzg3jUuAkhpZohyZFe1ERWmPYLmu4FJrx0ZVDx5Qey105L8zFIncOpfXSAmXm0KR_FC2_242cZwIrBlflcLrh7M-X9FX0mU"/>
+</div>
+<div class="shrink-0 w-20 h-20 rounded-lg overflow-hidden opacity-70 snap-start">
+<img class="w-full h-full object-cover" data-alt="Spacious living room with natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBu-RGfgHokYNjv-3pvynD7-kvb369RFOZJOKCHTcqaRqsUU-Wye4ZfK7EnMkUsZKDtrfMcx1S6Nd16ZhobRfBL_ug51fm070JsQaP_Tyul-E93flmmHuL_tu9qD0ohXGe6aFBENInVXtqWOM3vRVDtHzKocEfQBKomvrhwPBNR7D6i50fm4lB5cpkVd_zR2c2ZtKy6_AzBbcvmKHMecE3UjG-MFzw99Mc_Z4xvkkjhx5PWcEEJl6xcLhFvHHGVhYcpqcy43AFtGuU"/>
+</div>
+<div class="shrink-0 w-20 h-20 rounded-lg overflow-hidden opacity-70 snap-start">
+<img class="w-full h-full object-cover" data-alt="Modern kitchen with island" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAS4PSFhY_utjILAsZtzl9dysjGx7D3Qv_wROalqhoJXNcn3j7vMwqV_QVjdoY_DuGPY8rU-zaOWyg1_wUuAjhelEXYoIMGIvwpALL2DuAJGgmmZxnpi1bXpKGdNJVFbOuc9zxPInG8ZNJ-B1WnLsqE3YGmlY45yH5_qf0DgKUdSVkTblncL9IpOjHUcHrwRrHEBtaO5wY9cJeylkeqBM5udRW_RND4F_rI54diVoXzWcj7sT79T8zKYrB5ko_HjhP2AVDkk5rYbgY"/>
+</div>
+<div class="shrink-0 w-20 h-20 rounded-lg overflow-hidden opacity-70 snap-start">
+<img class="w-full h-full object-cover" data-alt="Master bedroom with king bed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDESyRsmP-maDi9jvMWP6fCFSIhme7DXRs0lEZCGAC8x8ZLzOcRvhBH1riewl32kFAHRg9qQCUnwPjeyJVwt5PGanTQOSLXDXqrnFrZIgPOw9yj8E7D4g13AoFubLNNUpvk4IUBRrKgBbnh3FZtx8SguHE1PGTQRXDhQYkLBaVDGk4HRzozrzlKtgQcA7y-xv0HUKEzK-SZc--eEnBmK_8btw2K8YAOZLOts2gh66VAKExXnBvG7EWSVxDMj6mttIgzs4HDf6fFBrg"/>
+</div>
+<div class="shrink-0 w-20 h-20 rounded-lg overflow-hidden opacity-70 snap-start">
+<img class="w-full h-full object-cover" data-alt="Bathroom with double vanity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCstRoU3z_dB1QfAdaVl1rX7HC0Dly3bk4G8UsvaOOlMfcwRb3BLMyMzelWN5GLEaOQCo8dAOU5hLcUhejku8oExntc-KkJY3A__zeEGb6WpsPNNWW7_KOIRnkmWhJQYqGXuA64OEiy6sgQUiSFe_RZJI4gJfrsu-KT1eqC_tVpmDoOpdyxtfTwICJG4Rp7vOa6KSA5wFHBazZC8b3qNzVdcrZYHfkKxufa85Kv7cUZsIN1VTJlTXKsoYYzKHLdbunHol5Yzpmuhjg"/>
+</div>
+</div>
+<!-- Header Info -->
+<div class="px-4 pt-2">
+<div class="flex items-start justify-between">
+<div>
+<h1 class="text-primary text-[32px] font-extrabold leading-tight tracking-tight mb-1">$150,000</h1>
+<h2 class="text-slate-900 dark:text-white text-xl font-bold leading-tight mb-2">Casa Moderna en Equipetrol</h2>
+<p class="text-slate-500 dark:text-slate-400 text-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+                            Equipetrol, Santa Cruz
+                        </p>
+</div>
+</div>
+<!-- Chips -->
+<div class="flex gap-2 py-4 flex-wrap">
+<div class="flex items-center justify-center gap-x-2 rounded-lg bg-primary/10 dark:bg-primary/20 px-3 py-1.5">
+<span class="material-symbols-outlined text-primary text-[18px]">sell</span>
+<p class="text-primary text-sm font-bold leading-normal">En Venta</p>
+</div>
+<div class="flex items-center justify-center gap-x-2 rounded-lg bg-slate-100 dark:bg-slate-800 px-3 py-1.5 border border-slate-200 dark:border-slate-700">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400 text-[18px]">home</span>
+<p class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-normal">Casa</p>
+</div>
+<div class="flex items-center justify-center gap-x-2 rounded-lg bg-emerald-100 dark:bg-emerald-900/30 px-3 py-1.5">
+<span class="material-symbols-outlined text-emerald-600 dark:text-emerald-400 text-[18px]">check_circle</span>
+<p class="text-emerald-700 dark:text-emerald-400 text-sm font-medium leading-normal">Disponible</p>
+</div>
+</div>
+</div>
+<hr class="border-slate-200 dark:border-slate-800 mx-4 my-2"/>
+<!-- Stats Grid -->
+<div class="grid grid-cols-3 gap-4 px-4 py-4">
+<div class="flex flex-col items-center justify-center p-3 rounded-xl bg-surface-light dark:bg-surface-dark shadow-sm border border-slate-100 dark:border-slate-800">
+<span class="material-symbols-outlined text-primary mb-1">bed</span>
+<p class="text-lg font-bold">3</p>
+<p class="text-xs text-slate-500 uppercase font-semibold tracking-wider">Hab.</p>
+</div>
+<div class="flex flex-col items-center justify-center p-3 rounded-xl bg-surface-light dark:bg-surface-dark shadow-sm border border-slate-100 dark:border-slate-800">
+<span class="material-symbols-outlined text-primary mb-1">bathtub</span>
+<p class="text-lg font-bold">2</p>
+<p class="text-xs text-slate-500 uppercase font-semibold tracking-wider">Baños</p>
+</div>
+<div class="flex flex-col items-center justify-center p-3 rounded-xl bg-surface-light dark:bg-surface-dark shadow-sm border border-slate-100 dark:border-slate-800">
+<span class="material-symbols-outlined text-primary mb-1">straighten</span>
+<p class="text-lg font-bold">250</p>
+<p class="text-xs text-slate-500 uppercase font-semibold tracking-wider">m²</p>
+</div>
+</div>
+<!-- Description -->
+<div class="px-4 py-4">
+<h3 class="text-lg font-bold mb-2">Descripción</h3>
+<div class="relative">
+<p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed font-body">
+                        Hermosa casa ubicada en zona residencial exclusiva de Equipetrol. Cuenta con acabados de lujo, amplio jardín y churrasquera. Ideal para familias que buscan confort y seguridad. La propiedad tiene acceso rápido a supermercados, colegios y farmacias.
+                        <br/><br/>
+                        La cocina ha sido recientemente remodelada con granito importado...
+                    </p>
+<button class="text-primary text-sm font-bold mt-2 hover:underline">Ver más</button>
+</div>
+</div>
+<!-- Advisor Card -->
+<div class="px-4 py-4">
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl p-4 shadow-sm border border-slate-100 dark:border-slate-800">
+<h3 class="text-sm font-bold text-slate-500 uppercase mb-3 tracking-wider">Asesor Inmobiliario</h3>
+<div class="flex items-center gap-4 mb-4">
+<div class="size-14 rounded-full bg-slate-200 overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait of real estate agent Carlos Perez" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDL7EwOcwXiq9NyDojh3E2YJOjgHvxH2PoIx0WSYTXmMRR-fQSENm9RhZQfPmgEVevPbOlcGW6pPFhVbLXC94VhR58O5bO5NQH3JbjZ9ODu8TO3z5Nf28Vix-FuTHtlirCyPySn5haI4G05WShNbbortXbtGan6rJaHDSyHHbu9fvOsrWMr3FIblTjcwcdQZVOwduWCEO47lM-eHjjHHyQMCnpBIgWioSmrhi6INVB2bZXZsJFxcX9GAko78U0LvxpaOZm9mqm9VrQ"/>
+</div>
+<div>
+<p class="text-lg font-bold text-slate-900 dark:text-white">Carlos Pérez</p>
+<p class="text-sm text-slate-500">Agente Senior</p>
+<div class="flex gap-1 mt-1">
+<span class="material-symbols-outlined text-yellow-400 text-[16px] fill-1">star</span>
+<span class="material-symbols-outlined text-yellow-400 text-[16px] fill-1">star</span>
+<span class="material-symbols-outlined text-yellow-400 text-[16px] fill-1">star</span>
+<span class="material-symbols-outlined text-yellow-400 text-[16px] fill-1">star</span>
+<span class="material-symbols-outlined text-yellow-400 text-[16px] fill-1">star_half</span>
+</div>
+</div>
+</div>
+<button class="w-full h-12 bg-primary hover:bg-blue-600 active:scale-[0.98] transition-all text-white font-bold rounded-lg flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">chat</span>
+                        Contactar por WhatsApp
+                    </button>
+</div>
+</div>
+<!-- Management Section -->
+<div class="px-4 pb-4">
+<h3 class="text-lg font-bold mb-3">Gestión</h3>
+<div class="grid grid-cols-2 gap-3 mb-6">
+<button class="flex items-center justify-center gap-2 h-12 rounded-lg border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 font-bold bg-transparent hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+                        Editar
+                    </button>
+<button class="flex items-center justify-center gap-2 h-12 rounded-lg border border-red-200 dark:border-red-900/50 text-red-600 dark:text-red-400 font-bold bg-red-50 dark:bg-red-900/10 hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+                        Eliminar
+                    </button>
+</div>
+<!-- History Accordion -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden mb-4">
+<button class="w-full px-4 py-3 flex items-center justify-between bg-slate-50 dark:bg-slate-800/50">
+<span class="font-bold text-sm text-slate-700 dark:text-slate-300">Historial de Actividad</span>
+<span class="material-symbols-outlined text-slate-500">expand_more</span>
+</button>
+<div class="p-4 border-t border-slate-100 dark:border-slate-800">
+<div class="flex gap-4 mb-4 last:mb-0 relative">
+<!-- Timeline line -->
+<div class="absolute left-[7px] top-2 bottom-[-20px] w-0.5 bg-slate-200 dark:bg-slate-700"></div>
+<div class="z-10 mt-1 size-4 rounded-full bg-primary border-2 border-white dark:border-slate-900 shrink-0"></div>
+<div>
+<p class="text-sm font-bold text-slate-800 dark:text-slate-200">Precio actualizado</p>
+<p class="text-xs text-slate-500">12 Oct 2023 - Bajó de $155,000</p>
+</div>
+</div>
+<div class="flex gap-4 mb-0 last:mb-0 relative">
+<div class="z-10 mt-1 size-4 rounded-full bg-slate-300 dark:bg-slate-600 border-2 border-white dark:border-slate-900 shrink-0"></div>
+<div>
+<p class="text-sm font-bold text-slate-800 dark:text-slate-200">Propiedad publicada</p>
+<p class="text-xs text-slate-500">01 Sep 2023 - Creado por Carlos Pérez</p>
+</div>
+</div>
+</div>
+</div>
+<!-- QR Section -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl p-4 shadow-sm border border-slate-100 dark:border-slate-800 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-16 bg-white p-1 rounded border border-slate-200 shrink-0">
+<!-- Simulated QR Code with a gradient pattern -->
+<div class="w-full h-full bg-[url('https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=Example')] bg-cover" data-alt="QR Code for property details"></div>
+</div>
+<div>
+<p class="font-bold text-slate-900 dark:text-white">Código QR</p>
+<p class="text-xs text-slate-500">Comparte escaneando</p>
+</div>
+</div>
+<button class="size-10 flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-700 text-primary hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+</main>
+</div>
+</body></html>

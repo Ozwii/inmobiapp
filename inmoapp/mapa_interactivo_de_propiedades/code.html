@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mapa Interactivo de Propiedades</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "sale": "#137fec",
+                        "rent": "#22c55e",
+                        "anticretico": "#f97316",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#0d141b] dark:text-white">
+<!-- Main Wrapper -->
+<div class="relative flex h-screen w-full flex-col overflow-hidden bg-background-light dark:bg-background-dark">
+<!-- Map Background Container -->
+<div class="absolute inset-0 z-0 h-full w-full bg-slate-200">
+<!-- Actual Map Image -->
+<div class="h-full w-full bg-cover bg-center" data-alt="Interactive map of Cochabamba showing streets and parks" data-location="Cochabamba" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAIN1sdJrDuKIrL-ctRXt7_7KsQvUZfwxXOPmgyk8TK2ez6BqzwtPAiQnj8-7kuM5q4nXknWRzTXoyIUJbDDQc1C-FzZwlJrjaJ0RCLhpB-vUa16NfBB0V5a7FVbi_u44hukNp0QQUVPCMwpYTZJu15qRLHyvxo5sJjppT5z0bf1AvzjxmvPFYxAB4mtRAxgDNpN1KSIajjEwzHBiv1x0zh32CGyomwWEo5iXqisgEHoXwMeLeHMzxFx_Jd1NKC6O-pKPZ8tcyiCzM"); filter: brightness(0.95);'>
+</div>
+<!-- Map Overlay Gradient (Subtle) -->
+<div class="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/10 pointer-events-none"></div>
+<!-- Pins (Absolute Positioning on Map) -->
+<!-- Pin 1: VENTA (Active) -->
+<button class="absolute top-[40%] left-[50%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1 group">
+<div class="relative flex h-10 w-10 items-center justify-center rounded-full bg-sale shadow-lg ring-4 ring-white/50 transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-white text-[20px]">home</span>
+</div>
+<div class="rounded-md bg-white px-2 py-0.5 text-xs font-bold text-slate-800 shadow-md whitespace-nowrap dark:bg-slate-800 dark:text-white">
+                    $150k
+                </div>
+<!-- Triangle pointer -->
+<div class="h-3 w-3 rotate-45 bg-sale absolute top-[34px] -z-10 rounded-sm"></div>
+</button>
+<!-- Pin 2: ALQUILER -->
+<button class="absolute top-[30%] left-[25%] flex flex-col items-center gap-1 opacity-90 hover:opacity-100 transition-opacity">
+<div class="relative flex h-8 w-8 items-center justify-center rounded-full bg-rent shadow-lg ring-2 ring-white">
+<span class="material-symbols-outlined text-white text-[18px]">apartment</span>
+</div>
+<div class="hidden rounded-md bg-white px-2 py-0.5 text-xs font-bold text-slate-800 shadow-md whitespace-nowrap dark:bg-slate-800 dark:text-white lg:block">
+                    $450
+                </div>
+</button>
+<!-- Pin 3: ANTICRETICO -->
+<button class="absolute top-[55%] left-[70%] flex flex-col items-center gap-1 opacity-90 hover:opacity-100 transition-opacity">
+<div class="relative flex h-8 w-8 items-center justify-center rounded-full bg-anticretico shadow-lg ring-2 ring-white">
+<span class="material-symbols-outlined text-white text-[18px]">key</span>
+</div>
+</button>
+<!-- Pin 4: VENTA -->
+<button class="absolute top-[25%] left-[65%] flex flex-col items-center gap-1 opacity-90 hover:opacity-100 transition-opacity">
+<div class="relative flex h-8 w-8 items-center justify-center rounded-full bg-sale shadow-lg ring-2 ring-white">
+<span class="material-symbols-outlined text-white text-[18px]">home</span>
+</div>
+</button>
+</div>
+<!-- Top UI: Search & Filters -->
+<div class="absolute top-0 left-0 right-0 z-10 flex flex-col gap-3 p-4 bg-gradient-to-b from-white/90 via-white/50 to-transparent dark:from-slate-900/90 dark:via-slate-900/50 pt-12 pb-8">
+<!-- Search Bar -->
+<div class="flex w-full items-center gap-2">
+<div class="flex flex-1 items-center rounded-xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)] dark:bg-slate-800 dark:shadow-none">
+<div class="flex h-12 w-12 items-center justify-center text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="h-12 flex-1 border-none bg-transparent text-base text-slate-900 placeholder:text-slate-400 focus:ring-0 dark:text-white" placeholder="Buscar zona, barrio o calle..."/>
+</div>
+<button class="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-slate-700 shadow-[0_2px_8px_rgba(0,0,0,0.08)] dark:bg-slate-800 dark:text-white">
+<span class="material-symbols-outlined">tune</span>
+</button>
+</div>
+<!-- Chips Filters -->
+<div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+<button class="flex h-8 shrink-0 items-center gap-2 rounded-full bg-sale px-4 py-1 text-white shadow-sm transition-transform active:scale-95">
+<span class="material-symbols-outlined text-[18px]">check</span>
+<span class="text-sm font-semibold">Venta</span>
+</button>
+<button class="flex h-8 shrink-0 items-center gap-2 rounded-full bg-white/90 backdrop-blur-sm px-4 py-1 text-slate-700 shadow-sm border border-slate-100 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700 transition-transform active:scale-95">
+<span class="h-2 w-2 rounded-full bg-rent"></span>
+<span class="text-sm font-medium">Alquiler</span>
+</button>
+<button class="flex h-8 shrink-0 items-center gap-2 rounded-full bg-white/90 backdrop-blur-sm px-4 py-1 text-slate-700 shadow-sm border border-slate-100 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700 transition-transform active:scale-95">
+<span class="h-2 w-2 rounded-full bg-anticretico"></span>
+<span class="text-sm font-medium">Anticrético</span>
+</button>
+<button class="flex h-8 shrink-0 items-center gap-2 rounded-full bg-white/90 backdrop-blur-sm px-4 py-1 text-slate-700 shadow-sm border border-slate-100 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-[16px]">filter_list</span>
+<span class="text-sm font-medium">Más filtros</span>
+</button>
+</div>
+</div>
+<!-- Right Side Controls (FABs) -->
+<div class="absolute right-4 bottom-[230px] z-10 flex flex-col gap-3">
+<div class="flex flex-col overflow-hidden rounded-xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.15)] dark:bg-slate-800 dark:text-white">
+<button class="flex h-10 w-10 items-center justify-center hover:bg-slate-50 active:bg-slate-100 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined">add</span>
+</button>
+<div class="h-[1px] w-full bg-slate-100 dark:bg-slate-700"></div>
+<button class="flex h-10 w-10 items-center justify-center hover:bg-slate-50 active:bg-slate-100 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined">remove</span>
+</button>
+</div>
+<button class="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-primary shadow-[0_2px_8px_rgba(0,0,0,0.15)] hover:bg-slate-50 active:bg-slate-100 dark:bg-slate-800 dark:text-blue-400 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined">my_location</span>
+</button>
+<button class="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-slate-700 shadow-[0_2px_8px_rgba(0,0,0,0.15)] hover:bg-slate-50 active:bg-slate-100 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700">
+<span class="material-symbols-outlined">layers</span>
+</button>
+</div>
+<!-- Property Card Popup (Bottom Sheet style) -->
+<div class="absolute bottom-[60px] left-0 right-0 z-20 p-4">
+<div class="group relative flex w-full flex-col overflow-hidden rounded-2xl bg-white p-3 shadow-[0_4px_20px_rgba(0,0,0,0.15)] dark:bg-slate-800 dark:shadow-none animate-in slide-in-from-bottom-10 fade-in duration-300">
+<!-- Close Button -->
+<button class="absolute top-2 right-2 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-black/5 text-slate-500 hover:bg-black/10 dark:bg-white/10 dark:text-slate-300">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+<div class="flex gap-3">
+<!-- Image -->
+<div class="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-slate-100">
+<div class="absolute top-1 left-1 rounded bg-sale px-1.5 py-0.5 text-[10px] font-bold text-white tracking-wide">
+                            VENTA
+                        </div>
+<div class="h-full w-full bg-cover bg-center" data-alt="Modern house facade with large windows and garden" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC_UMyGFr_FiVCawRSnAAzfUWGLigj_ywtI8kW0uqZA5L22yzaTNLl8x67HAL16EHUrvI9PQvU_8EUs-FlB-GlOe3QPunq66HDfDaUKOSQKyUaYVM7tKdUXu5qMhJb5j87qjDoAPCHBfniT9e20nGiB3NCtxvUwFotny30s5rOLeMnuo92kt14WW2hhPlNm4UOpeAYFQbOKTcFkH-GcqaYim4ok4i-GFkUKvM5TCe4Y5nxybz56BnppFn9ms_oWk4Fd6AQWaahgdAs");'>
+</div>
+</div>
+<!-- Details -->
+<div class="flex flex-1 flex-col justify-between py-0.5">
+<div>
+<div class="flex items-center justify-between">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">$150,000</h3>
+<div class="flex items-center gap-0.5 text-slate-400 dark:text-slate-500">
+<span class="material-symbols-outlined text-[16px]">star</span>
+<span class="text-xs font-medium">4.8</span>
+</div>
+</div>
+<p class="line-clamp-1 text-sm font-medium text-slate-600 dark:text-slate-300">
+                                Av. America y Potosi
+                            </p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Zona Norte, Cochabamba</p>
+</div>
+<div class="mt-2 flex items-center justify-between gap-2">
+<div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">bed</span> 3</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">bathtub</span> 2</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">straighten</span> 120m²</span>
+</div>
+</div>
+</div>
+</div>
+<button class="mt-3 flex w-full items-center justify-center rounded-lg bg-primary py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-blue-600">
+                    Ver detalles
+                </button>
+</div>
+</div>
+<!-- Bottom Navigation Bar -->
+<div class="z-30 mt-auto border-t border-slate-200 bg-white px-2 pb-5 pt-2 dark:border-slate-700 dark:bg-slate-900">
+<div class="flex justify-around">
+<a class="flex flex-1 flex-col items-center gap-1 p-1 text-slate-400 hover:text-primary dark:text-slate-500 dark:hover:text-primary" href="#">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="text-[10px] font-medium">Inicio</span>
+</a>
+<a class="flex flex-1 flex-col items-center gap-1 p-1 text-primary" href="#">
+<span class="material-symbols-outlined text-[24px] fill-current">map</span>
+<span class="text-[10px] font-medium">Mapa</span>
+</a>
+<a class="flex flex-1 flex-col items-center gap-1 p-1 text-slate-400 hover:text-primary dark:text-slate-500 dark:hover:text-primary" href="#">
+<span class="material-symbols-outlined text-[24px]">favorite</span>
+<span class="text-[10px] font-medium">Favoritos</span>
+</a>
+<a class="flex flex-1 flex-col items-center gap-1 p-1 text-slate-400 hover:text-primary dark:text-slate-500 dark:hover:text-primary" href="#">
+<span class="material-symbols-outlined text-[24px]">person</span>
+<span class="text-[10px] font-medium">Perfil</span>
+</a>
+</div>
+</div>
+</div>
+</body></html>

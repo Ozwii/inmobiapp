@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard del Asesor Inmobiliario</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "card-light": "#ffffff",
+                        "card-dark": "#1a2632",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        details[open] summary ~ div {
+            animation: dropdown-fade-in 0.15s ease-out forwards;
+        }
+        @keyframes dropdown-fade-in {
+            from { opacity: 0; transform: scale(0.95) translateY(-10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased selection:bg-primary/30">
+<div class="relative flex flex-col min-h-screen w-full max-w-md mx-auto bg-background-light dark:bg-background-dark shadow-xl overflow-hidden border-x border-slate-200 dark:border-slate-800">
+<header class="sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1">
+                Dashboard
+            </h2>
+<div class="flex items-center justify-end gap-3">
+<details class="group relative">
+<summary class="list-none cursor-pointer relative flex items-center justify-center w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors focus:ring-2 focus:ring-primary focus:outline-none overflow-hidden">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-300">notifications</span>
+<span class="absolute top-2 right-2.5 w-2 h-2 bg-red-500 rounded-full border-2 border-slate-200 dark:border-slate-700"></span>
+</summary>
+<div class="absolute right-[-60px] top-12 w-80 bg-white dark:bg-card-dark rounded-2xl shadow-xl ring-1 ring-slate-900/5 dark:ring-white/10 overflow-hidden z-[100] origin-top-right">
+<div class="px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50/80 dark:bg-slate-800/50 backdrop-blur-xl">
+<h3 class="font-bold text-sm text-slate-900 dark:text-white">Notificaciones</h3>
+<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary">2 nuevas</span>
+</div>
+<div class="divide-y divide-slate-100 dark:divide-slate-800 max-h-[60vh] overflow-y-auto">
+<a class="flex gap-3 px-4 py-3 bg-blue-50/50 dark:bg-blue-900/10 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group/item" href="#">
+<div class="flex-shrink-0 mt-1">
+<div class="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/50 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">calendar_clock</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-bold text-slate-900 dark:text-white truncate">Visita Programada</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Cliente Roberto quiere ver Casa en Urubó hoy a las 16:00.</p>
+<p class="text-[10px] text-slate-400 mt-1.5 font-medium">Hace 10 min</p>
+</div>
+<div class="flex-shrink-0 self-center">
+<div class="w-2 h-2 rounded-full bg-primary group-hover/item:scale-125 transition-transform"></div>
+</div>
+</a>
+<a class="flex gap-3 px-4 py-3 bg-blue-50/50 dark:bg-blue-900/10 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group/item" href="#">
+<div class="flex-shrink-0 mt-1">
+<div class="w-8 h-8 rounded-full bg-green-100 dark:bg-green-900/50 flex items-center justify-center text-green-600 dark:text-green-400">
+<span class="material-symbols-outlined text-[18px]">monetization_on</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-bold text-slate-900 dark:text-white truncate">Nueva Oferta</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Oferta recibida por $180,000 en propiedad #4291.</p>
+<p class="text-[10px] text-slate-400 mt-1.5 font-medium">Hace 2 horas</p>
+</div>
+<div class="flex-shrink-0 self-center">
+<div class="w-2 h-2 rounded-full bg-primary group-hover/item:scale-125 transition-transform"></div>
+</div>
+</a>
+<a class="flex gap-3 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors opacity-70" href="#">
+<div class="flex-shrink-0 mt-1">
+<div class="w-8 h-8 rounded-full bg-orange-100 dark:bg-orange-900/50 flex items-center justify-center text-orange-600 dark:text-orange-400">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-bold text-slate-900 dark:text-white truncate">Documentación</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Actualizar papeles del Terreno en Tiquipaya.</p>
+<p class="text-[10px] text-slate-400 mt-1.5 font-medium">Ayer</p>
+</div>
+</a>
+</div>
+<a class="block px-4 py-3 text-center text-xs font-bold text-primary hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors border-t border-slate-100 dark:border-slate-800" href="#">
+                                Ver todas las notificaciones
+                            </a>
+</div>
+</details>
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors overflow-hidden ring-2 ring-transparent hover:ring-primary">
+<img alt="Advisor Profile" class="w-full h-full object-cover" data-alt="Professional portrait of a male real estate advisor smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIXCT09HVT8tjzD43NXWTAf8OWcD3C9M2X5J4DJoKfFbZZ9zPKS-cuBYwjdAkPSWfiLNNlOQk5EmgrgCPQdLl6S_8YHhUZgQYl7qhSOXaHiuw2LnW8qZDMdzWxzny7CTL69mF6tIgyuySNFJ7EfLI0lfRSa4rUii9O2mVyZQmuUZ4Vo4aUpvffMzv9KbERlnypGo4b2poGCkAxk3LbDcXEukCo-nXxoOLO1OZylJz8RW741GXiIudSPtjoqdvY2vsKQBNgKXqW0cA"/>
+</button>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto pb-24 scroll-smooth hide-scrollbar">
+<div class="px-4 pt-6 pb-2">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium uppercase tracking-wider">Bienvenido de nuevo</p>
+<h2 class="text-slate-900 dark:text-white tracking-tight text-[28px] font-extrabold leading-tight mt-1">
+                    Hola, Carlos <span class="inline-block animate-wave">👋</span>
+</h2>
+</div>
+<div class="px-4 py-4">
+<div class="flex gap-3 overflow-x-auto hide-scrollbar pb-2">
+<div class="flex min-w-[140px] flex-1 flex-col gap-3 rounded-xl p-5 bg-white dark:bg-card-dark shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-2">
+<div class="p-1.5 rounded-md bg-blue-50 dark:bg-blue-900/30 text-primary">
+<span class="material-symbols-outlined text-[20px]">home_work</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-semibold">Total</p>
+</div>
+<p class="text-slate-900 dark:text-white tracking-tight text-3xl font-bold">15</p>
+</div>
+<div class="flex min-w-[140px] flex-1 flex-col gap-3 rounded-xl p-5 bg-white dark:bg-card-dark shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-2">
+<div class="p-1.5 rounded-md bg-green-50 dark:bg-green-900/30 text-green-600 dark:text-green-400">
+<span class="material-symbols-outlined text-[20px]">sell</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-semibold">Venta</p>
+</div>
+<p class="text-slate-900 dark:text-white tracking-tight text-3xl font-bold">12</p>
+</div>
+<div class="flex min-w-[140px] flex-1 flex-col gap-3 rounded-xl p-5 bg-white dark:bg-card-dark shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-2">
+<div class="p-1.5 rounded-md bg-orange-50 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400">
+<span class="material-symbols-outlined text-[20px]">key</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-semibold">Alquiler</p>
+</div>
+<p class="text-slate-900 dark:text-white tracking-tight text-3xl font-bold">3</p>
+</div>
+</div>
+</div>
+<div class="px-4 py-2">
+<div class="grid grid-cols-2 gap-3">
+<button class="flex items-center justify-center gap-2 rounded-xl h-12 px-4 bg-primary hover:bg-blue-600 text-white shadow-lg shadow-blue-200 dark:shadow-none transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span class="text-sm font-bold tracking-wide">Nueva Propiedad</span>
+</button>
+<button class="flex items-center justify-center gap-2 rounded-xl h-12 px-4 bg-white dark:bg-card-dark text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]">map</span>
+<span class="text-sm font-bold tracking-wide">Ver Mapa</span>
+</button>
+</div>
+</div>
+<div class="mt-4">
+<div class="flex items-center justify-between px-4 pb-4 pt-2">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold leading-tight">Mis Propiedades</h3>
+<button class="text-primary text-sm font-semibold hover:underline">Ver todas</button>
+</div>
+<div class="flex flex-col gap-4 px-4">
+<div class="group bg-white dark:bg-card-dark rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-slate-100 dark:border-slate-800">
+<div class="relative h-48 w-full overflow-hidden">
+<img alt="Modern House Front" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Modern minimalist house with white facade and large windows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBO5VXSdJfWa6EdMok0kXIwVrBte66XwmPaoJxBu6sN53wRehZN3fW8NMLbCXcKxFauV5zH0FTiNIr52JdWkXrQtRaJqKZHnTOKC-oMij_u20FUdhR_9iWSAvRIkjSslVxvAVWe5jiVaccnSC5ul9BMkZSxR3_VzSIarv1O2FEHPq6MaYwBvUBui39cx_y0RBCrmPKDWeULho2znTFy7WsAxVubP0ePdIxiSpyOZF8_Ivs0I6nnMj4S9sDe74urbZoR3EWEk0LAWGI"/>
+<div class="absolute top-3 left-3">
+<span class="px-2.5 py-1 rounded-md bg-green-500/90 backdrop-blur-sm text-white text-xs font-bold uppercase tracking-wider">
+                                    En Venta
+                                </span>
+</div>
+<div class="absolute top-3 right-3 flex gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-full bg-black/40 backdrop-blur-sm text-white hover:bg-black/60 transition-colors">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-2">
+<div>
+<p class="text-primary font-bold text-xl">$185,000</p>
+<h4 class="text-slate-900 dark:text-white font-bold text-base line-clamp-1">Casa Moderna en Urubó</h4>
+</div>
+</div>
+<div class="flex items-center text-slate-500 dark:text-slate-400 text-sm mb-4">
+<span class="material-symbols-outlined text-[16px] mr-1">location_on</span>
+<span class="truncate">Zona Norte, Santa Cruz de la Sierra</span>
+</div>
+<div class="flex items-center gap-4 py-3 border-t border-slate-100 dark:border-slate-800 mb-2">
+<div class="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-[18px]">bed</span>
+<span class="text-xs font-semibold">3 Dorm</span>
+</div>
+<div class="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-[18px]">bathtub</span>
+<span class="text-xs font-semibold">2 Baños</span>
+</div>
+<div class="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-[18px]">square_foot</span>
+<span class="text-xs font-semibold">250m²</span>
+</div>
+</div>
+<div class="flex items-center justify-end gap-2 pt-1">
+<button class="flex-1 h-9 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-[18px] mr-1">edit</span> Editar
+                                </button>
+<button class="w-9 h-9 rounded-lg bg-slate-50 dark:bg-slate-800 flex items-center justify-center text-slate-400 hover:text-red-500 dark:hover:text-red-400 transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+<button class="flex-1 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center text-sm font-bold hover:bg-primary/20 transition-colors">
+                                    Ver Detalle
+                                </button>
+</div>
+</div>
+</div>
+<div class="group bg-white dark:bg-card-dark rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-slate-100 dark:border-slate-800">
+<div class="relative h-48 w-full overflow-hidden">
+<img alt="Apartment Interior" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Modern bright apartment living room with city view" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwU_TUTd7XKWyCVnr4v8uaP87x9LazriyVQI93U5-kb2twxhU9Mj5lVqULlXlt6KjVj74XlkeOFJTGUeF5onFiie1VubWaPiLhYf-2OiEDs4zeRx2zXFjtmJ5PCV5zKxHyOOapLeES5lvG2shBK6f_bLAmLADnYDLO53q14LwgUO9qSyjCdeU9-oaj_99pPvjHrb9cVkUunWeRBt12S6IeFYnSKeYZJPDG2AQwFzYOWGdYKoeNwGq0y3X8hq-zBtLsixJzEC0_LAY"/>
+<div class="absolute top-3 left-3">
+<span class="px-2.5 py-1 rounded-md bg-orange-500/90 backdrop-blur-sm text-white text-xs font-bold uppercase tracking-wider">
+                                    Alquilado
+                                </span>
+</div>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-2">
+<div>
+<p class="text-primary font-bold text-xl">$850<span class="text-sm font-medium text-slate-500 dark:text-slate-400">/mes</span></p>
+<h4 class="text-slate-900 dark:text-white font-bold text-base line-clamp-1">Departamento en Sopocachi</h4>
+</div>
+</div>
+<div class="flex items-center text-slate-500 dark:text-slate-400 text-sm mb-4">
+<span class="material-symbols-outlined text-[16px] mr-1">location_on</span>
+<span class="truncate">Av. 6 de Agosto, La Paz</span>
+</div>
+<div class="flex items-center gap-4 py-3 border-t border-slate-100 dark:border-slate-800 mb-2">
+<div class="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-[18px]">bed</span>
+<span class="text-xs font-semibold">2 Dorm</span>
+</div>
+<div class="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-[18px]">bathtub</span>
+<span class="text-xs font-semibold">1 Baño</span>
+</div>
+<div class="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-[18px]">square_foot</span>
+<span class="text-xs font-semibold">90m²</span>
+</div>
+</div>
+<div class="flex items-center justify-end gap-2 pt-1">
+<button class="flex-1 h-9 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-[18px] mr-1">edit</span> Editar
+                                </button>
+<button class="w-9 h-9 rounded-lg bg-slate-50 dark:bg-slate-800 flex items-center justify-center text-slate-400 hover:text-red-500 dark:hover:text-red-400 transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+<button class="flex-1 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center text-sm font-bold hover:bg-primary/20 transition-colors">
+                                    Ver Detalle
+                                </button>
+</div>
+</div>
+</div>
+<div class="group bg-white dark:bg-card-dark rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-slate-100 dark:border-slate-800">
+<div class="relative h-48 w-full overflow-hidden">
+<img alt="Large land plot" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Green field landscape representing a plot of land for sale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJwPr1VpVSa5wc5hWxZ1hRbSuZCMsuz8ZdPo1GGZPnHur_qoXzOcRzT_90miUy-9-yUtE3PH0qIzJmge8orngrVdL3R8E7E3f0wKhdvV3CDidwbraBE5Zr8OucyH1pwmh_7K6P29J0rEPQAvuuGQYupP9vRS3S2ww2gKGvbmAo_dF-TqmFG1ELj9JmxnJ2C1mj9wt3KUYCSa_4kaYCmOZK9ioUOdBa_o2u2T0WbLLus-NQGJFNWpuPLaOh4nrdpke__3Bo_ESXcQY"/>
+<div class="absolute top-3 left-3">
+<span class="px-2.5 py-1 rounded-md bg-green-500/90 backdrop-blur-sm text-white text-xs font-bold uppercase tracking-wider">
+                                    En Venta
+                                </span>
+</div>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-2">
+<div>
+<p class="text-primary font-bold text-xl">$65,000</p>
+<h4 class="text-slate-900 dark:text-white font-bold text-base line-clamp-1">Terreno en Tiquipaya</h4>
+</div>
+</div>
+<div class="flex items-center text-slate-500 dark:text-slate-400 text-sm mb-4">
+<span class="material-symbols-outlined text-[16px] mr-1">location_on</span>
+<span class="truncate">Cochabamba</span>
+</div>
+<div class="flex items-center gap-4 py-3 border-t border-slate-100 dark:border-slate-800 mb-2">
+<div class="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-[18px]">aspect_ratio</span>
+<span class="text-xs font-semibold">500m²</span>
+</div>
+<div class="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-[18px]">terrain</span>
+<span class="text-xs font-semibold">Plano</span>
+</div>
+</div>
+<div class="flex items-center justify-end gap-2 pt-1">
+<button class="flex-1 h-9 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-[18px] mr-1">edit</span> Editar
+                                </button>
+<button class="w-9 h-9 rounded-lg bg-slate-50 dark:bg-slate-800 flex items-center justify-center text-slate-400 hover:text-red-500 dark:hover:text-red-400 transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+<button class="flex-1 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center text-sm font-bold hover:bg-primary/20 transition-colors">
+                                    Ver Detalle
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="h-6"></div>
+</main>
+<nav class="sticky bottom-0 z-40 w-full bg-white dark:bg-card-dark border-t border-slate-200 dark:border-slate-800 pb-safe">
+<div class="flex justify-around items-center h-16">
+<button class="flex flex-col items-center justify-center w-full h-full text-primary gap-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-[10px] font-bold">Inicio</span>
+</button>
+<button class="flex flex-col items-center justify-center w-full h-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 gap-1">
+<span class="material-symbols-outlined">apartment</span>
+<span class="text-[10px] font-medium">Propiedades</span>
+</button>
+<button class="flex flex-col items-center justify-center w-full h-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 gap-1">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="text-[10px] font-medium">Mensajes</span>
+</button>
+<button class="flex flex-col items-center justify-center w-full h-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 gap-1">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">Perfil</span>
+</button>
+</div>
+</nav>
+</div>
+
+</body></html>

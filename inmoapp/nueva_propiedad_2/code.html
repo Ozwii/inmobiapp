@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nueva Propiedad - Agente Inmobiliario</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom styles to hide scrollbar for horizontal scrolling but keep functionality */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Map placeholder pattern */
+        .map-pattern {
+            background-color: #e5e7eb;
+            background-image:  radial-gradient(#cfdbe7 1px, transparent 1px), radial-gradient(#cfdbe7 1px, transparent 1px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-[#0d141b] dark:text-white font-display min-h-screen flex flex-col antialiased selection:bg-primary/30">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800 transition-colors">
+<div class="flex items-center justify-between p-4 h-[60px]">
+<button class="text-gray-500 dark:text-gray-400 text-base font-medium active:opacity-70">
+                Cancelar
+            </button>
+<h1 class="text-base font-bold text-center flex-1">Nueva Propiedad</h1>
+<button class="text-primary text-base font-bold active:opacity-70">
+                Guardar
+            </button>
+</div>
+</header>
+<main class="flex-1 overflow-x-hidden pb-12">
+<!-- Media Uploader Section -->
+<section class="mb-2">
+<div class="px-4 py-4">
+<div class="flex items-center justify-between mb-3">
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Galería</h2>
+<span class="text-xs font-medium text-gray-500 dark:text-gray-400">0/10 Fotos</span>
+</div>
+<!-- Horizontal Scroll Container -->
+<div class="flex gap-3 overflow-x-auto no-scrollbar pb-2 -mx-4 px-4 snap-x">
+<!-- Upload Placeholder -->
+<button class="shrink-0 snap-start flex flex-col items-center justify-center w-28 h-28 rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800/50 active:bg-gray-100 dark:active:bg-gray-800 transition-colors group">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center mb-1 group-active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary text-xl">add_a_photo</span>
+</div>
+<span class="text-xs font-semibold text-primary">Agregar</span>
+</button>
+<!-- Example Thumbnail 1 -->
+<div class="shrink-0 snap-start relative w-28 h-28 rounded-xl overflow-hidden bg-gray-200 dark:bg-gray-700">
+<img alt="Vista frontal de casa moderna" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBq4PocnjgEwNyH9wDeR4Uw0cnnXv85ZB1q4KTCfl2yZpBYZBQ_EJjhtDoHzy1y88On5T7ZZAqjTE9_6_kMyFgXr-L0Wtr1zeCgxLtAQngOFiLc0FJTMmrIgkEZgNTOiLIfj7RS5qLuSqXsrrVvxl8EF5iUu5VhPUFk5JOhK_QF8D6OOnN25WAMSvfp7AYVNcTysfRvajwsSBjUjNKQ7W-miIK48Upwke26tqQZcMoWM0PLQtjJ8AdIY_4Nw_KpjkheLwKTELjfceM"/>
+<button class="absolute top-1 right-1 bg-black/50 text-white rounded-full p-0.5 backdrop-blur-sm">
+<span class="material-symbols-outlined text-sm">close</span>
+</button>
+</div>
+<!-- Example Thumbnail 2 -->
+<div class="shrink-0 snap-start relative w-28 h-28 rounded-xl overflow-hidden bg-gray-200 dark:bg-gray-700">
+<img alt="Interior sala de estar luminosa" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAG8-KsxDF77HHkOxsoT3iSBQPF63gsODsjyEQmCv10Ymmd39UAU61kro0RnLZIARkYnxkcmXfXLqkqtchbs3Zu3P_SzNXRag3AVbCoNLBXh97UC0f3f2jwsVP7DVktoTIANj7QSOJ6mC_q1oYExF1N_uW0fdB-bhFoia-y2KPpQAt96ekmnauV4jNaTPpRhmisT7I7TpiRm7Cl_OZGfHbap6vLChEA1hCKrNCh0ru6EcFpUDcYC-Y20zs-6v5sK6imYRX9tRe58_Q"/>
+<button class="absolute top-1 right-1 bg-black/50 text-white rounded-full p-0.5 backdrop-blur-sm">
+<span class="material-symbols-outlined text-sm">close</span>
+</button>
+</div>
+</div>
+</div>
+<div class="h-2 bg-gray-100 dark:bg-gray-900"></div>
+</section>
+<!-- Location Section -->
+<section class="mb-2">
+<div class="px-4 py-4 space-y-4">
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Ubicación</h2>
+<div class="space-y-4">
+<!-- Address Input -->
+<div class="space-y-1">
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300" for="address">Dirección</label>
+<div class="relative">
+<input class="w-full rounded-xl border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-base py-3 pl-11 pr-4 focus:ring-primary focus:border-primary shadow-sm" id="address" placeholder="Av. Los Pinos 450, Zona Sur" type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-3.5 text-gray-400">location_on</span>
+</div>
+</div>
+<!-- Map Preview & Coords -->
+<div class="flex flex-col gap-3">
+<div class="flex gap-2">
+<button class="flex-1 flex items-center justify-center gap-2 bg-primary/10 text-primary hover:bg-primary/20 font-semibold py-2.5 px-4 rounded-lg transition-colors text-sm">
+<span class="material-symbols-outlined text-lg">my_location</span>
+                                Usar mi ubicación actual
+                            </button>
+</div>
+<!-- Static Map Placeholder -->
+<div class="relative w-full h-40 rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700">
+<!-- Background Map Image -->
+<img class="w-full h-full object-cover opacity-80 dark:opacity-60" data-alt="Mapa de la ubicación de la propiedad" data-location="La Paz, Bolivia" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9TxaL98kqemwwoPNO9SMUn1Z6vlDfZ3JbYqV9cgFqHTzl3v-j-10hTypflec0tfYfrtbJixliQPb168bKRk2HGqZzETBGkoO5FDHmYesnVmXsB0vGkQPQctJw9t_FFNvssn7Bl6j8fOkNmcBoLIBpxMrb3Xpc9USoJ-laNE6HV9ra2pczvS0jsx02yYC9Ogqe3ri7TGBjhxqjU8cavkPglAG57jmg0rBDRXzs57S7M5L6bJ6RAOEfqQuUYHPqEiJq5ay9nUxHcgk"/>
+<!-- Central Pin -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<span class="material-symbols-outlined text-primary text-4xl drop-shadow-md pb-4">location_on</span>
+</div>
+<!-- Lat/Lng Display -->
+<div class="absolute bottom-2 left-2 right-2 bg-white/90 dark:bg-black/80 backdrop-blur px-3 py-1.5 rounded-lg text-xs font-mono text-center shadow-sm truncate">
+                                -16.5000, -68.1193
+                            </div>
+</div>
+</div>
+</div>
+</div>
+<div class="h-2 bg-gray-100 dark:bg-gray-900"></div>
+</section>
+<!-- Features Section -->
+<section class="mb-2">
+<div class="px-4 py-4 space-y-5">
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Características</h2>
+<!-- Price and Currency Row -->
+<div class="grid grid-cols-1 gap-4">
+<div class="space-y-1">
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300" for="price">Precio</label>
+<div class="flex rounded-xl shadow-sm">
+<div class="relative flex-grow focus-within:z-10">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+<span class="text-gray-500 sm:text-sm">$</span>
+</div>
+<input class="block w-full rounded-l-xl border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 py-3 pl-7 pr-12 focus:border-primary focus:ring-primary text-lg font-semibold placeholder:font-normal" id="price" name="price" placeholder="0.00" type="number"/>
+</div>
+<select class="rounded-r-xl border-l-0 border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-700 py-3 pl-3 pr-8 text-sm font-semibold text-gray-700 dark:text-gray-200 focus:border-primary focus:ring-primary focus:ring-1">
+<option>USD</option>
+<option>BOB</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Grid Stats -->
+<div class="grid grid-cols-2 gap-4">
+<!-- Size -->
+<div class="space-y-1">
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300" for="size">Tamaño (m²)</label>
+<input class="w-full rounded-xl border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 py-3 px-4 focus:ring-primary focus:border-primary shadow-sm text-base" id="size" placeholder="120" type="number"/>
+</div>
+<!-- Built Size -->
+<div class="space-y-1">
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300" for="size-built">Construido (m²)</label>
+<input class="w-full rounded-xl border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 py-3 px-4 focus:ring-primary focus:border-primary shadow-sm text-base" id="size-built" placeholder="85" type="number"/>
+</div>
+</div>
+<!-- Steppers -->
+<div class="grid grid-cols-2 gap-4">
+<!-- Bedrooms -->
+<div class="bg-gray-50 dark:bg-gray-800/50 p-3 rounded-xl border border-gray-200 dark:border-gray-700 flex flex-col gap-2">
+<span class="text-sm font-medium text-gray-700 dark:text-gray-300 flex items-center gap-1">
+<span class="material-symbols-outlined text-lg text-gray-400">bed</span> Habitaciones
+                        </span>
+<div class="flex items-center justify-between bg-white dark:bg-gray-800 rounded-lg p-1 shadow-sm">
+<button class="w-8 h-8 flex items-center justify-center rounded-md text-primary hover:bg-gray-100 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined text-lg">remove</span>
+</button>
+<span class="font-bold text-lg w-6 text-center">3</span>
+<button class="w-8 h-8 flex items-center justify-center rounded-md text-primary hover:bg-gray-100 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined text-lg">add</span>
+</button>
+</div>
+</div>
+<!-- Bathrooms -->
+<div class="bg-gray-50 dark:bg-gray-800/50 p-3 rounded-xl border border-gray-200 dark:border-gray-700 flex flex-col gap-2">
+<span class="text-sm font-medium text-gray-700 dark:text-gray-300 flex items-center gap-1">
+<span class="material-symbols-outlined text-lg text-gray-400">bathtub</span> Baños
+                        </span>
+<div class="flex items-center justify-between bg-white dark:bg-gray-800 rounded-lg p-1 shadow-sm">
+<button class="w-8 h-8 flex items-center justify-center rounded-md text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined text-lg">remove</span>
+</button>
+<span class="font-bold text-lg w-6 text-center">1</span>
+<button class="w-8 h-8 flex items-center justify-center rounded-md text-primary hover:bg-gray-100 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined text-lg">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Garages (Optional) -->
+<div class="flex items-center justify-between p-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
+<span class="text-sm font-medium text-gray-700 dark:text-gray-300 flex items-center gap-2">
+<span class="material-symbols-outlined text-lg text-gray-400">directions_car</span> Garaje / Parqueo
+                    </span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<div class="h-2 bg-gray-100 dark:bg-gray-900"></div>
+</section>
+<!-- Classification Section -->
+<section class="mb-2">
+<div class="px-4 py-4 space-y-5">
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Clasificación</h2>
+<!-- Transaction Type -->
+<div class="space-y-2">
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Tipo de Operación</label>
+<div class="flex flex-wrap gap-2">
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" name="operation" type="radio"/>
+<span class="inline-block px-4 py-2 rounded-full text-sm font-semibold bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-transparent peer-checked:bg-primary peer-checked:text-white peer-checked:shadow-md transition-all">
+                                Venta
+                            </span>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="operation" type="radio"/>
+<span class="inline-block px-4 py-2 rounded-full text-sm font-semibold bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-transparent peer-checked:bg-primary peer-checked:text-white peer-checked:shadow-md transition-all">
+                                Alquiler
+                            </span>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="operation" type="radio"/>
+<span class="inline-block px-4 py-2 rounded-full text-sm font-semibold bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-transparent peer-checked:bg-primary peer-checked:text-white peer-checked:shadow-md transition-all">
+                                Anticrético
+                            </span>
+</label>
+</div>
+</div>
+<!-- Property Status -->
+<div class="space-y-2">
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Estado de Propiedad</label>
+<div class="relative">
+<select class="w-full appearance-none rounded-xl border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 py-3 px-4 pr-10 text-base focus:ring-primary focus:border-primary shadow-sm">
+<option value="active">Disponible (Activa)</option>
+<option value="reserved">Reservada</option>
+<option value="sold">Vendida / Alquilada</option>
+<option value="inactive">Inactiva</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3.5 text-gray-500 pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<div class="h-2 bg-gray-100 dark:bg-gray-900"></div>
+</section>
+<!-- Description Section -->
+<section class="mb-4">
+<div class="px-4 py-4 space-y-4">
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Descripción</h2>
+<div class="relative">
+<textarea class="w-full rounded-xl border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 text-base focus:ring-primary focus:border-primary shadow-sm resize-none" placeholder="Describe los detalles de la propiedad, cercanía a servicios, condiciones, etc..." rows="5"></textarea>
+<div class="absolute bottom-3 right-3 text-xs text-gray-400 font-medium">0/1000</div>
+</div>
+</div>
+</section>
+<!-- Bottom Action (Redundant but good for long forms) -->
+<div class="px-4 pb-8">
+<button class="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white font-bold text-lg py-4 rounded-xl shadow-lg shadow-primary/30 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined">save</span>
+                Guardar Propiedad
+            </button>
+</div>
+</main>
+</body></html>

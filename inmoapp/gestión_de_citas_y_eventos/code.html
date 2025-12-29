@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gestión de Citas - Inmobiliaria</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Noto+Sans:wght@300..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "primary-dark": "#0b63be",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1a2632",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Hide scrollbar for clean horizontal scrolling */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display min-h-screen relative pb-24">
+<!-- Top App Bar -->
+<div class="sticky top-0 z-20 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center p-4 justify-between max-w-md mx-auto">
+<h2 class="text-xl font-bold leading-tight tracking-tight flex-1">Mi Agenda</h2>
+<div class="flex items-center justify-end gap-3">
+<button class="flex items-center justify-center rounded-full size-10 bg-transparent hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors text-slate-900 dark:text-white">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="relative flex items-center justify-center rounded-full size-10 bg-transparent hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors text-slate-900 dark:text-white">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2.5 bg-red-500 rounded-full border-2 border-background-light dark:border-background-dark"></span>
+</button>
+</div>
+</div>
+</div>
+<!-- Main Content Container -->
+<div class="max-w-md mx-auto w-full flex flex-col">
+<!-- Calendar Section -->
+<div class="px-4 py-2">
+<div class="bg-surface-light dark:bg-surface-dark rounded-2xl shadow-sm p-4 border border-slate-100 dark:border-slate-800">
+<div class="flex items-center justify-between mb-4">
+<button class="p-1 rounded-full hover:bg-slate-100 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400 text-lg">arrow_back_ios_new</span>
+</button>
+<p class="text-base font-bold text-center">Octubre 2023</p>
+<button class="p-1 rounded-full hover:bg-slate-100 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400 text-lg">arrow_forward_ios</span>
+</button>
+</div>
+<!-- Days Header -->
+<div class="grid grid-cols-7 mb-2">
+<p class="text-xs font-bold text-slate-400 text-center">D</p>
+<p class="text-xs font-bold text-slate-400 text-center">L</p>
+<p class="text-xs font-bold text-slate-400 text-center">M</p>
+<p class="text-xs font-bold text-slate-400 text-center">M</p>
+<p class="text-xs font-bold text-slate-400 text-center">J</p>
+<p class="text-xs font-bold text-slate-400 text-center">V</p>
+<p class="text-xs font-bold text-slate-400 text-center">S</p>
+</div>
+<!-- Calendar Grid (Simplified for view) -->
+<div class="grid grid-cols-7 gap-y-1">
+<!-- Empty slots for previous month -->
+<div class="h-9"></div><div class="h-9"></div><div class="h-9"></div>
+<!-- Days -->
+<button class="h-9 w-full flex items-center justify-center text-sm font-medium rounded-full text-slate-400">1</button>
+<button class="h-9 w-full flex items-center justify-center text-sm font-medium rounded-full text-slate-400">2</button>
+<button class="h-9 w-full flex items-center justify-center text-sm font-medium rounded-full text-slate-400">3</button>
+<button class="h-9 w-full flex items-center justify-center text-sm font-medium rounded-full text-slate-400">4</button>
+<button class="h-9 w-full flex items-center justify-center text-sm font-medium rounded-full text-slate-400">5</button>
+<button class="h-9 w-full flex items-center justify-center text-sm font-medium rounded-full text-slate-400">6</button>
+<button class="h-9 w-full flex items-center justify-center text-sm font-medium rounded-full text-slate-400">7</button>
+<button class="h-9 w-full flex items-center justify-center text-sm font-medium rounded-full text-slate-400">8</button>
+<button class="h-9 w-full flex items-center justify-center text-sm font-medium rounded-full text-slate-400">9</button>
+<button class="h-9 w-full flex items-center justify-center text-sm font-medium rounded-full text-slate-400">10</button>
+<button class="h-9 w-full flex items-center justify-center text-sm font-medium rounded-full text-slate-400">11</button>
+<!-- Selected Day -->
+<button class="h-9 w-full flex items-center justify-center text-sm font-bold rounded-full bg-primary text-white shadow-md shadow-primary/30 relative">
+                        12
+                        <span class="absolute -bottom-1 size-1 bg-white rounded-full opacity-50"></span>
+</button>
+<button class="h-9 w-full flex items-center justify-center text-sm font-medium rounded-full hover:bg-slate-100 dark:hover:bg-slate-700">13</button>
+<button class="h-9 w-full flex items-center justify-center text-sm font-medium rounded-full hover:bg-slate-100 dark:hover:bg-slate-700">14</button>
+</div>
+<div class="flex justify-center mt-2">
+<button class="text-xs text-slate-500 font-medium flex items-center gap-1">
+                        Ver mes completo <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Filters Section -->
+<div class="px-4 py-2 space-y-3">
+<!-- Segmented Control -->
+<div class="flex h-10 w-full items-center justify-center rounded-lg bg-slate-200 dark:bg-slate-800 p-1">
+<label class="flex cursor-pointer h-full grow items-center justify-center rounded-[4px] bg-white dark:bg-slate-600 shadow-sm text-slate-900 dark:text-white text-xs font-bold leading-normal transition-all">
+<span>Próximos</span>
+<input checked="" class="hidden" name="filter-time" type="radio" value="upcoming"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center rounded-[4px] text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 text-xs font-bold leading-normal transition-all">
+<span>Anteriores</span>
+<input class="hidden" name="filter-time" type="radio" value="past"/>
+</label>
+</div>
+<!-- Chips -->
+<div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-900 dark:bg-white px-4 transition-colors">
+<p class="text-white dark:text-slate-900 text-xs font-bold">Todos</p>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+<p class="text-slate-600 dark:text-slate-300 text-xs font-bold">Visitas</p>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+<p class="text-slate-600 dark:text-slate-300 text-xs font-bold">Reuniones</p>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+<p class="text-slate-600 dark:text-slate-300 text-xs font-bold">Trámites</p>
+</button>
+</div>
+</div>
+<!-- Events List -->
+<div class="flex flex-col mt-2">
+<!-- Date Header -->
+<div class="sticky top-[148px] z-10 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur px-4 py-3 border-b border-transparent">
+<h3 class="text-lg font-bold tracking-tight">Jueves, 12 Octubre</h3>
+</div>
+<!-- Event Card 1: Property Showing -->
+<div class="px-4 py-2">
+<div class="flex gap-4 group">
+<!-- Time Column -->
+<div class="flex flex-col items-end min-w-[60px] pt-1">
+<span class="text-sm font-bold text-slate-900 dark:text-white">09:00</span>
+<span class="text-xs text-slate-500 font-medium">AM</span>
+<div class="h-full w-0.5 bg-slate-200 dark:bg-slate-800 mt-2 rounded-full"></div>
+</div>
+<!-- Card -->
+<div class="flex-1 bg-surface-light dark:bg-surface-dark rounded-xl p-3 shadow-sm border border-slate-100 dark:border-slate-800 hover:border-primary/30 transition-all cursor-pointer relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-emerald-500"></div>
+<div class="flex justify-between items-start mb-2 pl-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400">
+                                VISITA
+                            </span>
+<button class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+<span class="material-symbols-outlined text-lg">more_horiz</span>
+</button>
+</div>
+<div class="flex gap-3 pl-2">
+<!-- Linked Property Thumbnail -->
+<div class="w-16 h-16 shrink-0 rounded-lg overflow-hidden bg-slate-200 relative">
+<img alt="Thumbnail of a modern house in Calacoto with large windows" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwaJ3drTOQLcWYr9Yc7rG_gQWEdUvx7x4bGZtK4p6A2IJzdB_-g1looGIotvApsZlsnLXHL--Pu6FaLGDgmIOyu4a0wajPe9jMVfSM8ZrvEKjQZMOYEL_cnjEGUUzHOzhGHE5EeWUYgqZ3V2nN9Smv3-6iIZpBLQlpCgWjg_u1ih0vhJiQIYFm_EpJbFZz_HDMjMm370Ee1zCv95ekiCA_FyQwLwWdaiGCuJyAwAqxoehOl-wBhJLdR84keLWMtAe6-sfNls7gYPs"/>
+</div>
+<div class="flex flex-col justify-between flex-1 min-w-0">
+<div>
+<h4 class="text-sm font-bold truncate text-slate-900 dark:text-white">Casa en Calacoto</h4>
+<div class="flex items-center gap-1 text-slate-500 dark:text-slate-400 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">person</span>
+<p class="text-xs truncate">Cliente: Juan Pérez</p>
+</div>
+</div>
+<div class="flex items-center gap-1 text-slate-400 dark:text-slate-500 mt-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+<p class="text-[10px] uppercase font-bold tracking-wide truncate">Calle 15, Zona Sur</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Event Card 2: Signing -->
+<div class="px-4 py-2">
+<div class="flex gap-4 group">
+<!-- Time Column -->
+<div class="flex flex-col items-end min-w-[60px] pt-1">
+<span class="text-sm font-bold text-slate-900 dark:text-white">11:30</span>
+<span class="text-xs text-slate-500 font-medium">AM</span>
+<div class="h-full w-0.5 bg-slate-200 dark:bg-slate-800 mt-2 rounded-full"></div>
+</div>
+<!-- Card -->
+<div class="flex-1 bg-surface-light dark:bg-surface-dark rounded-xl p-3 shadow-sm border border-slate-100 dark:border-slate-800 hover:border-primary/30 transition-all cursor-pointer relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<div class="flex justify-between items-start mb-2 pl-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">
+                                FIRMA
+                            </span>
+<button class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+<span class="material-symbols-outlined text-lg">more_horiz</span>
+</button>
+</div>
+<div class="pl-2">
+<h4 class="text-sm font-bold truncate text-slate-900 dark:text-white">Firma de Contrato - Dpto 4B</h4>
+<div class="flex items-center gap-1 text-slate-500 dark:text-slate-400 mt-1">
+<span class="material-symbols-outlined text-[14px]">business_center</span>
+<p class="text-xs truncate">Notaría de Fe Pública N° 4</p>
+</div>
+<div class="flex items-center gap-1 text-slate-400 dark:text-slate-500 mt-2">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+<p class="text-[10px] uppercase font-bold tracking-wide truncate">Av. Arce, Edif. Illimani</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Date Header -->
+<div class="sticky top-[148px] z-10 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur px-4 py-3 mt-4 border-b border-transparent">
+<h3 class="text-lg font-bold tracking-tight">Viernes, 13 Octubre</h3>
+</div>
+<!-- Event Card 3: Capture -->
+<div class="px-4 py-2">
+<div class="flex gap-4 group">
+<!-- Time Column -->
+<div class="flex flex-col items-end min-w-[60px] pt-1">
+<span class="text-sm font-bold text-slate-900 dark:text-white">03:00</span>
+<span class="text-xs text-slate-500 font-medium">PM</span>
+<!-- Last item connector usually fades out or ends -->
+<div class="h-1/2 w-0.5 bg-gradient-to-b from-slate-200 to-transparent dark:from-slate-800 mt-2 rounded-full"></div>
+</div>
+<!-- Card -->
+<div class="flex-1 bg-surface-light dark:bg-surface-dark rounded-xl p-3 shadow-sm border border-slate-100 dark:border-slate-800 hover:border-primary/30 transition-all cursor-pointer relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-purple-500"></div>
+<div class="flex justify-between items-start mb-2 pl-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400">
+                                CAPTACIÓN
+                            </span>
+<button class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+<span class="material-symbols-outlined text-lg">more_horiz</span>
+</button>
+</div>
+<div class="flex gap-3 pl-2">
+<!-- Linked Property Thumbnail (Placeholder for potential property) -->
+<div class="w-16 h-16 shrink-0 rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined">home_work</span>
+</div>
+<div class="flex flex-col justify-between flex-1 min-w-0">
+<div>
+<h4 class="text-sm font-bold truncate text-slate-900 dark:text-white">Departamento Sopocachi</h4>
+<div class="flex items-center gap-1 text-slate-500 dark:text-slate-400 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">person</span>
+<p class="text-xs truncate">Propietario: Sra. Mendoza</p>
+</div>
+</div>
+<div class="flex items-center gap-1 text-slate-400 dark:text-slate-500 mt-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+<p class="text-[10px] uppercase font-bold tracking-wide truncate">Plaza España</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Empty State / End of List -->
+<div class="flex flex-col items-center justify-center py-12 px-8 text-center opacity-60">
+<div class="size-16 bg-slate-200 dark:bg-slate-800 rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-3xl text-slate-400">event_available</span>
+</div>
+<p class="text-sm font-medium text-slate-500">No hay más eventos esta semana.</p>
+</div>
+</div>
+</div>
+<!-- Floating Action Button -->
+<div class="fixed bottom-6 right-6 z-30">
+<button class="flex items-center justify-center size-14 rounded-full bg-primary text-white shadow-lg shadow-primary/40 hover:bg-primary-dark transition-all hover:scale-105 active:scale-95">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+</body></html>

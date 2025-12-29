@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Panel Admin de Usuarios</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto bg-white dark:bg-slate-900 shadow-xl">
+<!-- Header -->
+<header class="sticky top-0 z-20 flex items-center justify-between bg-white/90 dark:bg-slate-900/90 backdrop-blur-md px-4 py-3 border-b border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center p-2 -ml-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-slate-700 dark:text-slate-200">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold leading-tight text-slate-900 dark:text-white">Admin Usuarios</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-slate-700 dark:text-slate-200">
+<span class="material-symbols-outlined text-2xl">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-gradient-to-tr from-primary to-blue-400 p-[2px]">
+<div class="h-full w-full rounded-full bg-white dark:bg-slate-800 flex items-center justify-center overflow-hidden">
+<img alt="Admin Profile" class="h-full w-full object-cover" data-alt="Administrator profile picture showing a smiling man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYLVBaIPzphswiDHL8MaE1f_r-2wgddn0df95LarSrS_YtDyUIJscTygd10KtkgY1AflOkepwYXFCsmP57MvvD0AtZX8nPG0xqZ-3Zc9ATWVwq-1jfl0_LBfiQLhOfGMlkBBFti78p7vLnjLknKd1BgTmf53q5sj11_-D_S372lylZwKXrlS6zlfqqaXok2ir8qE4ntkVNUHPmikAi-oejmlhyhRgCysdnC6EL1YyoT_WTh0EBRTAz807Z32E9kELx3tfhDrNiE6s"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Search & Filter Area -->
+<div class="px-4 pt-4 pb-2 bg-background-light dark:bg-background-dark">
+<!-- Search Bar -->
+<div class="relative w-full mb-4">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-400">search</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-3 border-none rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary shadow-sm text-base" placeholder="Buscar asesor, email..." type="text" value=""/>
+</div>
+<!-- Stats Carousel -->
+<div class="flex overflow-x-auto no-scrollbar gap-3 pb-2 -mx-4 px-4 snap-x">
+<!-- Total Card -->
+<div class="snap-start shrink-0 min-w-[140px] p-4 rounded-xl bg-gradient-to-br from-blue-600 to-blue-500 shadow-lg shadow-blue-500/20 text-white flex flex-col justify-between h-28">
+<div class="flex items-center gap-2 opacity-90">
+<span class="material-symbols-outlined text-xl">group</span>
+<span class="text-xs font-semibold uppercase tracking-wider">Total</span>
+</div>
+<div>
+<span class="text-3xl font-bold">124</span>
+<p class="text-xs text-blue-100 mt-1">+12 este mes</p>
+</div>
+</div>
+<!-- Pendientes Card -->
+<div class="snap-start shrink-0 min-w-[140px] p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex flex-col justify-between h-28 shadow-sm">
+<div class="flex items-center gap-2 text-orange-500">
+<span class="material-symbols-outlined text-xl">pending_actions</span>
+<span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Pendientes</span>
+</div>
+<div>
+<span class="text-3xl font-bold text-slate-900 dark:text-white">5</span>
+<p class="text-xs text-orange-600 font-medium mt-1">Requiere acción</p>
+</div>
+</div>
+<!-- Activos Card -->
+<div class="snap-start shrink-0 min-w-[140px] p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex flex-col justify-between h-28 shadow-sm">
+<div class="flex items-center gap-2 text-emerald-500">
+<span class="material-symbols-outlined text-xl">verified_user</span>
+<span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Activos</span>
+</div>
+<div>
+<span class="text-3xl font-bold text-slate-900 dark:text-white">108</span>
+<p class="text-xs text-slate-400 mt-1">87% del total</p>
+</div>
+</div>
+<!-- Bloqueados Card -->
+<div class="snap-start shrink-0 min-w-[140px] p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex flex-col justify-between h-28 shadow-sm">
+<div class="flex items-center gap-2 text-red-500">
+<span class="material-symbols-outlined text-xl">block</span>
+<span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Bloqueados</span>
+</div>
+<div>
+<span class="text-3xl font-bold text-slate-900 dark:text-white">11</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Filter Chips -->
+<div class="sticky top-[73px] z-10 bg-background-light dark:bg-background-dark pt-2 pb-4 px-4 border-b border-slate-200 dark:border-slate-800 shadow-[0_4px_10px_-10px_rgba(0,0,0,0.1)]">
+<div class="flex gap-2 overflow-x-auto no-scrollbar">
+<button class="shrink-0 h-9 px-4 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold shadow-md transition-transform active:scale-95">
+                    Todos
+                </button>
+<button class="shrink-0 h-9 px-4 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-sm font-medium whitespace-nowrap hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+                    Pendientes <span class="ml-1 text-xs bg-orange-100 text-orange-600 px-1.5 py-0.5 rounded-full font-bold">5</span>
+</button>
+<button class="shrink-0 h-9 px-4 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+                    Asesores
+                </button>
+<button class="shrink-0 h-9 px-4 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+                    Admins
+                </button>
+</div>
+</div>
+<!-- Content List -->
+<main class="flex-1 p-4 space-y-4 pb-20 bg-background-light dark:bg-background-dark">
+<!-- Section Header: Urgent -->
+<div class="flex items-center justify-between pt-2">
+<h2 class="text-base font-bold text-slate-800 dark:text-white flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                    Solicitudes Pendientes
+                </h2>
+<button class="text-xs text-primary font-semibold">Ver todas</button>
+</div>
+<!-- Card: Pending User 1 -->
+<div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-700 relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-full bg-orange-500"></div>
+<div class="flex items-start gap-4">
+<!-- Avatar -->
+<div class="h-12 w-12 shrink-0 rounded-full bg-orange-50 text-orange-600 flex items-center justify-center text-lg font-bold border border-orange-100">
+                        JP
+                    </div>
+<!-- Info -->
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-base font-bold text-slate-900 dark:text-white truncate">Juan Pérez</h3>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300">
+                                        Asesor
+                                    </span>
+<span class="text-xs text-slate-400">Hace 2h</span>
+</div>
+</div>
+</div>
+<div class="mt-3 space-y-1">
+<div class="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[16px]">mail</span>
+<span class="truncate">juan.perez@remax.bo</span>
+</div>
+<div class="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[16px]">call</span>
+<span>+591 700 12345</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Actions for Pending -->
+<div class="mt-4 flex gap-3 border-t border-slate-100 dark:border-slate-700 pt-3">
+<button class="flex-1 h-10 flex items-center justify-center gap-2 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 text-sm font-bold hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">
+<span class="material-symbols-outlined text-lg">close</span>
+                        Rechazar
+                    </button>
+<button class="flex-1 h-10 flex items-center justify-center gap-2 rounded-lg bg-primary text-white text-sm font-bold shadow-md shadow-blue-500/20 hover:bg-blue-600 transition-colors">
+<span class="material-symbols-outlined text-lg">check</span>
+                        Aprobar
+                    </button>
+</div>
+</div>
+<!-- Section Header: Users -->
+<div class="flex items-center justify-between pt-4">
+<h2 class="text-base font-bold text-slate-800 dark:text-white">Lista de Usuarios</h2>
+<div class="text-xs text-slate-400">Ordenado por Recientes</div>
+</div>
+<!-- Card: Active User 1 -->
+<div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-700 flex flex-col gap-3">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full overflow-hidden bg-slate-200">
+<img alt="User Avatar" class="h-full w-full object-cover" data-alt="Portrait of Maria Rodriguez" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABc9mFoULy1iW4U6PzQhJ4MnbrAJlgm43xXArNq2DUkXzVhihObL1ppCF9WUbogXdAce1l1uTqhnswNJ4s4bInjz72Q99N-GgPL0Ub4RwiZr3i9LwWk9infWFcnkXp10ndx94ZogwFY_dObLt_ruVPdea_T8euIRK4IxHF4bbCbfI4tUumlvYbuix8fwkIyuyV9XAUFLoVfcPY3o_JX7gAWxd9scSBjFJ6QxO6TT_4Yd7I_AAOwPWeRlek9aWovEGZqUQ5YNQhYj4"/>
+</div>
+<div>
+<h3 class="text-sm font-bold text-slate-900 dark:text-white">Maria Rodriguez</h3>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-purple-50 text-purple-700 border border-purple-100 dark:bg-purple-900/30 dark:text-purple-300 dark:border-purple-800">
+                                Administrador
+                            </span>
+</div>
+</div>
+<button class="h-8 w-8 flex items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="grid grid-cols-2 gap-4 border-t border-slate-50 dark:border-slate-700/50 pt-3 mt-1">
+<div>
+<p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Contacto</p>
+<p class="text-xs text-slate-600 dark:text-slate-300 font-medium truncate">maria.rod@gmail.com</p>
+<p class="text-xs text-slate-600 dark:text-slate-300 font-medium mt-0.5">712-34567</p>
+</div>
+<div class="flex flex-col items-end justify-center">
+<div class="flex items-center gap-1.5 text-emerald-600 bg-emerald-50 dark:bg-emerald-900/20 dark:text-emerald-400 px-2 py-1 rounded-md">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-bold">Activo</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card: Blocked User -->
+<div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-700 opacity-90">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center text-sm font-bold">
+                            CR
+                        </div>
+<div>
+<h3 class="text-sm font-bold text-slate-900 dark:text-white line-through decoration-slate-400">Carlos Ruiz</h3>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300">
+                                Asesor
+                            </span>
+</div>
+</div>
+<button class="h-8 w-8 flex items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="grid grid-cols-2 gap-4 border-t border-slate-50 dark:border-slate-700/50 pt-3 mt-3">
+<div>
+<p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Contacto</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-medium truncate">carlos.ruiz@hotmail.com</p>
+</div>
+<div class="flex flex-col items-end justify-center">
+<div class="flex items-center gap-1.5 text-red-600 bg-red-50 dark:bg-red-900/20 dark:text-red-400 px-2 py-1 rounded-md">
+<span class="material-symbols-outlined text-[14px]">block</span>
+<span class="text-xs font-bold">Bloqueado</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card: Active User 2 -->
+<div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-700 flex flex-col gap-3">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full overflow-hidden bg-slate-200">
+<img alt="User Avatar" class="h-full w-full object-cover" data-alt="Portrait of Roberto Gomez" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZZq_asl7MoiX6P6U-UhSSaTIm2l6yuvf4RJjEzJb9KcQzi8JvsfDuQDnVb1bHwXxpnU2inDnwGlImpZWfy2pBo1CLQUPqJ6Tws-gMbkWH4JeR92RyaIQZBcOhNrX3RRk5Ju6nOWTT1etEJM_SIC15V19u7DYLaQYFRQpLTw4jvaxre0KV6ORFCsQfxy0AwKck0bxiB4hFcMY0z2qd3O9LZfi_Nnhm0gVWPikbUdrVjTyeuZVc8TbIT6cEnIj6cRBJQeT9Y3J2-xA"/>
+</div>
+<div>
+<h3 class="text-sm font-bold text-slate-900 dark:text-white">Roberto Gomez</h3>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300">
+                                Asesor Senior
+                            </span>
+</div>
+</div>
+<button class="h-8 w-8 flex items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="grid grid-cols-2 gap-4 border-t border-slate-50 dark:border-slate-700/50 pt-3 mt-1">
+<div>
+<p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Contacto</p>
+<p class="text-xs text-slate-600 dark:text-slate-300 font-medium truncate">r.gomez@propiedades.bo</p>
+<p class="text-xs text-slate-600 dark:text-slate-300 font-medium mt-0.5">700-99887</p>
+</div>
+<div class="flex flex-col items-end justify-center">
+<div class="flex items-center gap-1.5 text-emerald-600 bg-emerald-50 dark:bg-emerald-900/20 dark:text-emerald-400 px-2 py-1 rounded-md">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-bold">Activo</span>
+</div>
+<p class="text-[10px] text-slate-400 mt-1">24 propiedades</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (Optional for Add User) -->
+<div class="fixed bottom-6 right-6 lg:absolute">
+<button class="h-14 w-14 rounded-full bg-slate-900 dark:bg-primary text-white shadow-lg shadow-slate-900/30 flex items-center justify-center hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-3xl">person_add</span>
+</button>
+</div>
+</div>
+</body></html>

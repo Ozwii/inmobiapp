@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Panel Admin de Propiedades</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1c2732",
+                        "text-main": "#0d141b",
+                        "text-secondary": "#4c739a",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-main dark:text-gray-100 antialiased overflow-x-hidden pb-20">
+<div class="sticky top-0 z-50 bg-surface-light dark:bg-surface-dark border-b border-gray-200 dark:border-gray-800 transition-colors duration-200">
+<div class="flex items-center p-4 justify-between max-w-2xl mx-auto">
+<button class="flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-text-main dark:text-white" style="font-size: 24px;">menu</span>
+</button>
+<h2 class="text-text-main dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Administración</h2>
+<button class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 24px;">add</span>
+</button>
+</div>
+</div>
+<main class="flex flex-col w-full max-w-2xl mx-auto min-h-screen">
+<div class="px-4 py-4 space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-text-main dark:text-white font-bold text-base">Resumen de Inventario</h3>
+<button class="text-primary text-sm font-medium">Ver reporte</button>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-surface-light dark:bg-surface-dark p-3 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<span class="text-text-secondary dark:text-gray-400 text-sm font-medium">Total</span>
+<span class="material-symbols-outlined text-primary bg-primary/10 rounded-lg p-1" style="font-size: 18px;">home_work</span>
+</div>
+<p class="text-2xl font-bold text-text-main dark:text-white">124</p>
+<p class="text-xs text-green-600 font-medium flex items-center mt-1">
+<span class="material-symbols-outlined text-sm mr-0.5">trending_up</span> +12%
+            </p>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-3 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<span class="text-text-secondary dark:text-gray-400 text-sm font-medium">Disponibles</span>
+<span class="material-symbols-outlined text-green-600 bg-green-50 dark:bg-green-900/20 rounded-lg p-1" style="font-size: 18px;">check_circle</span>
+</div>
+<p class="text-2xl font-bold text-text-main dark:text-white">86</p>
+<div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 mt-2">
+<div class="bg-green-500 h-1.5 rounded-full" style="width: 70%"></div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-2">
+<div class="flex flex-col items-center justify-center p-2 bg-surface-light dark:bg-surface-dark rounded-xl border border-gray-100 dark:border-gray-800 shadow-sm">
+<span class="text-blue-600 font-bold text-lg">14</span>
+<span class="text-[10px] text-text-secondary dark:text-gray-400 font-medium mt-0.5">Negoc.</span>
+</div>
+<div class="flex flex-col items-center justify-center p-2 bg-surface-light dark:bg-surface-dark rounded-xl border border-gray-100 dark:border-gray-800 shadow-sm">
+<span class="text-gray-600 dark:text-gray-300 font-bold text-lg">18</span>
+<span class="text-[10px] text-text-secondary dark:text-gray-400 font-medium mt-0.5">Vendidas</span>
+</div>
+<div class="flex flex-col items-center justify-center p-2 bg-surface-light dark:bg-surface-dark rounded-xl border border-gray-100 dark:border-gray-800 shadow-sm">
+<span class="text-purple-600 font-bold text-lg">6</span>
+<span class="text-[10px] text-text-secondary dark:text-gray-400 font-medium mt-0.5">Alquiladas</span>
+</div>
+<div class="flex flex-col items-center justify-center p-2 bg-surface-light dark:bg-surface-dark rounded-xl border border-gray-100 dark:border-gray-800 shadow-sm opacity-60">
+<span class="text-text-main dark:text-white font-bold text-lg">2</span>
+<span class="text-[10px] text-text-secondary dark:text-gray-400 font-medium mt-0.5">Archiv.</span>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800">
+<div class="flex items-center justify-between mb-4">
+<h4 class="text-sm font-bold text-text-main dark:text-white">Tendencias de Ventas</h4>
+<div class="flex items-center gap-1.5 px-2 py-1 bg-gray-50 dark:bg-gray-800 rounded-md">
+<span class="text-xs font-medium text-text-secondary dark:text-gray-400">Mensual</span>
+<span class="material-symbols-outlined text-text-secondary dark:text-gray-400" style="font-size: 16px;">arrow_drop_down</span>
+</div>
+</div>
+<div class="flex items-end justify-between gap-3 h-32 w-full pt-2">
+<div class="flex flex-col items-center gap-2 w-full group cursor-default">
+<div class="w-full bg-primary/10 dark:bg-primary/5 rounded-t-md relative transition-all duration-300 hover:bg-primary/30" style="height: 35%">
+<div class="absolute -top-7 left-1/2 -translate-x-1/2 bg-surface-dark dark:bg-gray-700 text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10 shadow-lg pointer-events-none">
+                    3 Ventas
+                    <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 border-4 border-transparent border-t-surface-dark dark:border-t-gray-700"></div>
+</div>
+</div>
+<span class="text-[10px] font-medium text-text-secondary dark:text-gray-500">Ene</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full group cursor-default">
+<div class="w-full bg-primary/10 dark:bg-primary/5 rounded-t-md relative transition-all duration-300 hover:bg-primary/30" style="height: 55%">
+<div class="absolute -top-7 left-1/2 -translate-x-1/2 bg-surface-dark dark:bg-gray-700 text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10 shadow-lg pointer-events-none">
+                    5 Ventas
+                    <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 border-4 border-transparent border-t-surface-dark dark:border-t-gray-700"></div>
+</div>
+</div>
+<span class="text-[10px] font-medium text-text-secondary dark:text-gray-500">Feb</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full group cursor-default">
+<div class="w-full bg-primary/10 dark:bg-primary/5 rounded-t-md relative transition-all duration-300 hover:bg-primary/30" style="height: 45%">
+<div class="absolute -top-7 left-1/2 -translate-x-1/2 bg-surface-dark dark:bg-gray-700 text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10 shadow-lg pointer-events-none">
+                    4 Ventas
+                    <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 border-4 border-transparent border-t-surface-dark dark:border-t-gray-700"></div>
+</div>
+</div>
+<span class="text-[10px] font-medium text-text-secondary dark:text-gray-500">Mar</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full group cursor-default">
+<div class="w-full bg-primary/10 dark:bg-primary/5 rounded-t-md relative transition-all duration-300 hover:bg-primary/30" style="height: 75%">
+<div class="absolute -top-7 left-1/2 -translate-x-1/2 bg-surface-dark dark:bg-gray-700 text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10 shadow-lg pointer-events-none">
+                    8 Ventas
+                    <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 border-4 border-transparent border-t-surface-dark dark:border-t-gray-700"></div>
+</div>
+</div>
+<span class="text-[10px] font-medium text-text-secondary dark:text-gray-500">Abr</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full group cursor-default">
+<div class="w-full bg-primary/10 dark:bg-primary/5 rounded-t-md relative transition-all duration-300 hover:bg-primary/30" style="height: 60%">
+<div class="absolute -top-7 left-1/2 -translate-x-1/2 bg-surface-dark dark:bg-gray-700 text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10 shadow-lg pointer-events-none">
+                    6 Ventas
+                    <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 border-4 border-transparent border-t-surface-dark dark:border-t-gray-700"></div>
+</div>
+</div>
+<span class="text-[10px] font-medium text-text-secondary dark:text-gray-500">May</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full group cursor-default">
+<div class="w-full bg-primary rounded-t-md relative transition-all duration-300 shadow-md shadow-primary/20 hover:bg-primary/90" style="height: 90%">
+<div class="absolute -top-7 left-1/2 -translate-x-1/2 bg-surface-dark dark:bg-gray-700 text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10 shadow-lg pointer-events-none">
+                    10 Ventas
+                    <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 border-4 border-transparent border-t-surface-dark dark:border-t-gray-700"></div>
+</div>
+</div>
+<span class="text-[10px] font-bold text-primary">Jun</span>
+</div>
+</div>
+</div>
+</div>
+<div class="px-4 py-2 bg-background-light dark:bg-background-dark sticky top-[65px] z-40 transition-colors duration-200">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-12 shadow-sm">
+<div class="flex items-center justify-center pl-4 rounded-l-xl bg-surface-light dark:bg-surface-dark border-y border-l border-gray-200 dark:border-gray-700 text-text-secondary dark:text-gray-400">
+<span class="material-symbols-outlined" style="font-size: 24px;">search</span>
+</div>
+<input class="flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-xl border-y border-r border-l-0 border-gray-200 dark:border-gray-700 bg-surface-light dark:bg-surface-dark text-text-main dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 focus:border-primary h-full placeholder:text-text-secondary px-4 pl-2 text-base font-normal leading-normal transition-all" placeholder="Buscar por ID o dirección" value=""/>
+</div>
+</div>
+<div class="flex gap-2 px-4 py-2 overflow-x-auto no-scrollbar pb-4 bg-background-light dark:bg-background-dark transition-colors duration-200">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-700 pl-4 pr-3 hover:border-primary/50 transition-colors shadow-sm active:bg-gray-50 dark:active:bg-gray-800">
+<p class="text-text-main dark:text-white text-sm font-medium leading-normal">Asesor</p>
+<span class="material-symbols-outlined text-text-secondary dark:text-gray-400" style="font-size: 20px;">expand_more</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary text-white pl-4 pr-3 shadow-md shadow-primary/20">
+<p class="text-sm font-medium leading-normal">Transacción</p>
+<span class="material-symbols-outlined text-white/80" style="font-size: 20px;">expand_more</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-700 pl-4 pr-3 hover:border-primary/50 transition-colors shadow-sm active:bg-gray-50 dark:active:bg-gray-800">
+<p class="text-text-main dark:text-white text-sm font-medium leading-normal">Estado</p>
+<span class="material-symbols-outlined text-text-secondary dark:text-gray-400" style="font-size: 20px;">expand_more</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-700 pl-4 pr-3 hover:border-primary/50 transition-colors shadow-sm active:bg-gray-50 dark:active:bg-gray-800">
+<p class="text-text-main dark:text-white text-sm font-medium leading-normal">Precio</p>
+<span class="material-symbols-outlined text-text-secondary dark:text-gray-400" style="font-size: 20px;">expand_more</span>
+</button>
+</div>
+<div class="flex flex-col gap-3 px-4 pb-4">
+<div class="flex flex-col bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden transition-colors duration-200">
+<div class="flex items-start gap-4 p-3">
+<div class="shrink-0">
+<div class="bg-center bg-no-repeat bg-cover rounded-lg size-24 shadow-inner" data-alt="Modern house with a small garden in sunlight" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC8f3wLr1sqnqeG2zAv5eFPIfoWloAWSuQ0Z6gBd-t2s3uokeUdQ6VQVo369-5WHzS5ubHbSx6e_wr4LSYqJtI4G1g2Ix0DZJaFJE3Flf9j7cfBpWF4iN9r2PwPwjNaNbQXNNHTddOr-gWKX0bb6yOzJ_lRSG7nIURmI6Ng8J4EiGNWHTDP6ZVjDiA_eYvantnL-xyOn3XTOVR5UgaAWw2ZhppNTP1KT94X9U2OLDMABIhbQWDCvfhorNxMx8T5HXi-ASBJDZRN5a8");'></div>
+</div>
+<div class="flex flex-col flex-1 justify-between min-h-24">
+<div>
+<div class="flex justify-between items-start">
+<span class="inline-flex items-center rounded-md bg-green-50 dark:bg-green-900/30 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-400 ring-1 ring-inset ring-green-600/20 mb-1">En Venta</span>
+<button class="text-text-secondary dark:text-gray-400 hover:text-text-main dark:hover:text-white p-1 -mr-2 -mt-2 rounded-full">
+<span class="material-symbols-outlined" style="font-size: 24px;">more_vert</span>
+</button>
+</div>
+<p class="text-text-main dark:text-white text-base font-bold leading-tight line-clamp-1">Casa en Achumani</p>
+<p class="text-primary text-base font-bold mt-1">$250,000</p>
+</div>
+<div class="flex items-center gap-1.5 mt-2">
+<div class="size-5 rounded-full bg-gray-200 dark:bg-gray-600 bg-center bg-cover" data-alt="Portrait of Juan Perez agent" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAMX_P6Y91Fy-aCE-4f-xgqtkdIwTCU3IP0B9LioJhxbwP9Wlfn2mGjeXY2oyDEqW5kwPvkq2pLRX0fYeQgp-Ara5MRFHWZ-GXAKHlKDRhkc_bWKQewgjrdZOPdgCGHtCzdOuVzKOdPOi0Q-fpugRrA4iPGD1MZ0ayREjRKaCFirboVmWkv7LgiOEvc0g2cYXTDn6iBgi2AROxcyk93IgAgjfxwznNhXbfWpTcFtPSfgHwfExa47Vtx8XUVP6Z1PEwnmffPBKHZZQc");'></div>
+<p class="text-text-secondary dark:text-gray-400 text-xs font-medium">Juan Pérez</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden transition-colors duration-200">
+<div class="flex items-start gap-4 p-3">
+<div class="shrink-0">
+<div class="bg-center bg-no-repeat bg-cover rounded-lg size-24 shadow-inner" data-alt="Interior of a modern apartment with city view" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC9q2Lqg3im2GbepRfrtvRj0WFSw0Ol6Ppyc-IDTDie4Rj0h4q1b7IlSwcm7A0bH4NchnaUXTlTL3fq4Iim_2F4K2FlqMkRSccUryFOY2ba-FdE81xvncr5TE3xqN0-g6TBqRa5f4su2AXTK8wgwmMh2UZC_fU4O6OCDD9wNUU6Y4kLqF7Sbecex3twjQJP-ePZ0zkz_xrb_e6MGZbLYJYqE885RWJJdRQJOD-aCGh7xQc53p21r1sVAETTypvWMpntVWigY6EzWSY");'></div>
+</div>
+<div class="flex flex-col flex-1 justify-between min-h-24">
+<div>
+<div class="flex justify-between items-start">
+<span class="inline-flex items-center rounded-md bg-blue-50 dark:bg-blue-900/30 px-2 py-1 text-xs font-medium text-blue-700 dark:text-blue-400 ring-1 ring-inset ring-blue-700/10 mb-1">En Alquiler</span>
+<button class="text-text-secondary dark:text-gray-400 hover:text-text-main dark:hover:text-white p-1 -mr-2 -mt-2 rounded-full">
+<span class="material-symbols-outlined" style="font-size: 24px;">more_vert</span>
+</button>
+</div>
+<p class="text-text-main dark:text-white text-base font-bold leading-tight line-clamp-1">Depto en Sopocachi</p>
+<p class="text-primary text-base font-bold mt-1">$450 <span class="text-xs font-normal text-text-secondary dark:text-gray-400">/ mes</span></p>
+</div>
+<div class="flex items-center gap-1.5 mt-2">
+<div class="size-5 rounded-full bg-pink-100 flex items-center justify-center text-[10px] text-pink-600 font-bold">MD</div>
+<p class="text-text-secondary dark:text-gray-400 text-xs font-medium">Maria Diaz</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden transition-colors duration-200 opacity-90">
+<div class="flex items-start gap-4 p-3">
+<div class="shrink-0">
+<div class="bg-center bg-no-repeat bg-cover rounded-lg size-24 shadow-inner relative" data-alt="Land lot with green grass and trees" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDDjOWH7IH13xZt8SDJnFZCOefttCRHDIrBW46Wz9hk7zYqNuObFcoEetT9yGxg1qbo_FAtmOgvXCe-_u9kXTHyK6d_yS02YpHPxp_dgNfVtTkpk2n1XPNAKrEHRGicuerYIj3HhExRtoSISr2hRzt4oKWeoz_nbwFq5wCv0zrBE9Pda38ZKL0xyfIwu-kIr-Rd1lGNtflIz0BuKGdHTwSB0-LMYJIiW4B5oW1k0nB4ZckSOBouG6iF_XNIxWO9cYrQow2k4w8b5wc");'>
+<div class="absolute inset-0 bg-yellow-500/10 rounded-lg"></div>
+</div>
+</div>
+<div class="flex flex-col flex-1 justify-between min-h-24">
+<div>
+<div class="flex justify-between items-start">
+<span class="inline-flex items-center rounded-md bg-yellow-50 dark:bg-yellow-900/30 px-2 py-1 text-xs font-medium text-yellow-800 dark:text-yellow-400 ring-1 ring-inset ring-yellow-600/20 mb-1">Reservado</span>
+<button class="text-text-secondary dark:text-gray-400 hover:text-text-main dark:hover:text-white p-1 -mr-2 -mt-2 rounded-full">
+<span class="material-symbols-outlined" style="font-size: 24px;">more_vert</span>
+</button>
+</div>
+<p class="text-text-main dark:text-white text-base font-bold leading-tight line-clamp-1">Terreno en Urubó</p>
+<p class="text-primary text-base font-bold mt-1">$120,000</p>
+</div>
+<div class="flex items-center gap-1.5 mt-2">
+<div class="size-5 rounded-full bg-gray-200 dark:bg-gray-600 bg-center bg-cover" data-alt="Portrait of Carlos Ruiz agent" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDqJAuz6Qodp222vHjwI-eJYUILy9ev6jYnbt3snSMSxQwjcNboty8DECd2m6Ii4Q6OS3lKk6jPt8qcs0EIhPt3SQHOwcgac1PnJ2WayIEZQe3RihQQhw-R67-nhd7qZE_DgCv55M6vurLHLwXd_Bop6fGYHpL9y1lxf5z-0aaImew71SbUbCIXYgwvkaZnwfbynpvewjExtSTh_aLzUenGZI7grF93jn6INIPNXZwMPL_srBVgic7YLYw1e9CFtzoF2YfarNvpxww");'></div>
+<p class="text-text-secondary dark:text-gray-400 text-xs font-medium">Carlos Ruiz</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden transition-colors duration-200 grayscale-[0.8]">
+<div class="flex items-start gap-4 p-3">
+<div class="shrink-0">
+<div class="bg-center bg-no-repeat bg-cover rounded-lg size-24 shadow-inner" data-alt="Modern office building facade" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCl9esNh5hJQO9X2e2VvAuIW6UN30Gr9fj0uH3eP5mo95vwj3wNiTM7ds4NzD7XHuy8J0JR_Ha0sFGQDYBPSHCvkuysPVXvb8zXSdoyY_Ok-4ERD92UsxRCpt3l-Puq2M2mjQWeUG8DQy_w8d10MlKN1W703WvD6dXvJE7TXQIqLtqfK2AKv3SYAxopxPJ5CWCz5r1iPdxp00p9C4FQ3AZfmD2QFjtEc95iq8R7PNTHCA92Zt0LzMp-Myfh_0QpQRCCDgFfItq4dOo");'></div>
+</div>
+<div class="flex flex-col flex-1 justify-between min-h-24">
+<div>
+<div class="flex justify-between items-start">
+<span class="inline-flex items-center rounded-md bg-gray-100 dark:bg-gray-800 px-2 py-1 text-xs font-medium text-gray-600 dark:text-gray-300 ring-1 ring-inset ring-gray-500/10 mb-1">Vendido</span>
+<button class="text-text-secondary dark:text-gray-400 hover:text-text-main dark:hover:text-white p-1 -mr-2 -mt-2 rounded-full">
+<span class="material-symbols-outlined" style="font-size: 24px;">more_vert</span>
+</button>
+</div>
+<p class="text-text-main dark:text-white text-base font-bold leading-tight line-clamp-1 decoration-gray-400">Oficina en Calacoto</p>
+<p class="text-gray-500 dark:text-gray-400 text-base font-bold mt-1">$95,000</p>
+</div>
+<div class="flex items-center gap-1.5 mt-2">
+<div class="size-5 rounded-full bg-purple-100 flex items-center justify-center text-[10px] text-purple-600 font-bold">AL</div>
+<p class="text-text-secondary dark:text-gray-400 text-xs font-medium">Ana López</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden transition-colors duration-200">
+<div class="flex items-start gap-4 p-3">
+<div class="shrink-0">
+<div class="bg-center bg-no-repeat bg-cover rounded-lg size-24 shadow-inner" data-alt="Cozy suburban house front view" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAktn87YkWVJJZJUAnihH33qx-wyajzKwMklAUzKM-qMzvkxKxcpQVsJjxxVHLfLIbPzFFEr_RzmtrK2uutj37yGlOXctDKpbfQhe2cjcT79YN97XlBDKJrFHy1YVtNaoib9wKLfc_Nf7hEbdQBiugWcKczyo9wYsSnunMWXT1sdUa6jxdjCRaZR1dPahP-giw5DBp5mgFOXumaZ7lqlOsgNmrwUY76G36pCTOaLb3bi-iGxn8DMXUGCCljxRm8G5xg3m29-0fWE4Y");'></div>
+</div>
+<div class="flex flex-col flex-1 justify-between min-h-24">
+<div>
+<div class="flex justify-between items-start">
+<span class="inline-flex items-center rounded-md bg-green-50 dark:bg-green-900/30 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-400 ring-1 ring-inset ring-green-600/20 mb-1">En Venta</span>
+<button class="text-text-secondary dark:text-gray-400 hover:text-text-main dark:hover:text-white p-1 -mr-2 -mt-2 rounded-full">
+<span class="material-symbols-outlined" style="font-size: 24px;">more_vert</span>
+</button>
+</div>
+<p class="text-text-main dark:text-white text-base font-bold leading-tight line-clamp-1">Chalet en Irpavi</p>
+<p class="text-primary text-base font-bold mt-1">$310,000</p>
+</div>
+<div class="flex items-center gap-1.5 mt-2">
+<div class="size-5 rounded-full bg-gray-200 dark:bg-gray-600 bg-center bg-cover" data-alt="Portrait of Juan Perez agent" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDaW0K0yW2CogripdupxcNaeSY-Xin4rLpNCmH6OpfHuCWT1CvgzklvrF6wx7JgWUicqjC3Y7foXVFeRuKAaelqn2cnuRMVs2lKmn9Wyji1RLho9aXNAt0NsTNrS7m9jjykh5KvO1n7PxjcXdQmn-CsSrb-Pbndkv8jT8a_jKFI3ZibfjLfDqpuurDeMya2-DImkSw-SnseAa__RmjDxo366SQ16e2YblXZ1Z5rsNrJluHI1owjOJY6kmSQtJefPgRK1DWSUff0kek");'></div>
+<p class="text-text-secondary dark:text-gray-400 text-xs font-medium">Juan Pérez</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="h-24"></div>
+</main>
+<div class="fixed bottom-0 w-full z-50 bg-surface-light dark:bg-surface-dark border-t border-gray-200 dark:border-gray-800 pb-safe">
+<div class="flex justify-around items-center h-16 max-w-2xl mx-auto">
+<button class="flex flex-col items-center justify-center gap-1 w-full h-full text-text-secondary dark:text-gray-400 hover:text-primary dark:hover:text-primary group">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">dashboard</span>
+<span class="text-[10px] font-medium">Inicio</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 w-full h-full text-primary">
+<span class="material-symbols-outlined scale-110">apartment</span>
+<span class="text-[10px] font-bold">Propiedades</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 w-full h-full text-text-secondary dark:text-gray-400 hover:text-primary dark:hover:text-primary group">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">groups</span>
+<span class="text-[10px] font-medium">Asesores</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 w-full h-full text-text-secondary dark:text-gray-400 hover:text-primary dark:hover:text-primary group">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">settings</span>
+<span class="text-[10px] font-medium">Ajustes</span>
+</button>
+</div>
+</div>
+</body></html>
